@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Nemocnice na kraji města",
+    "song": "znělka",
+    "artist": "-, FISYO",
+    "year": 1978,
+    "category": ["adult"],
+    "kind": "theme",
+    "type": "series",
+    "youtube": "https://youtu.be/SyurFrZEQIs?si=UyQoHlqHy_SZj71S",
+    "start": 0,
+    "end": 300
+  },
+  {
+    "title": "Gumídci",
+    "song": "Gumídci",
+    "artist": "Černoch Karel, Bambini di Praga",
+    "year": 1992,
+    "category": ["kids", "adult"],
+    "kind": "song",
+    "type": "series",
+    "youtube": "https://youtu.be/djzye1FHGHw?si=rKsgjPebHu3Xgvo8",
+    "start": 0,
+    "end": 300
+  },
+  {
+    "title": "Hrdinný kapitán Korkoran",
+    "song": "-",
+    "artist": "-",
+    "year": 1934,
+    "category": ["adult", "old"],
+    "kind": "theme",
+    "type": "film",
+    "youtube": "https://youtu.be/4qGUWPFADik?si=_hGAzrEceOfJ8905",
+    "start": 10,
+    "end": 186
+  },
+  {
+    "title": "Klapzubova XI.",
+    "song": "-",
+    "artist": "-",
+    "year": 1938,
+    "category": ["adult", "old"],
+    "kind": "theme",
+    "type": "film",
+    "youtube": "https://youtu.be/TgMRxy_8d3A?si=R5qb4GelYO2TWNfb",
+    "start": 9,
+    "end": 190
+  },
+  {
+    "title": "Krkonošské pohádky",
+    "song": "znělka",
+    "artist": "-, FISYO",
+    "year": 1974,
+    "category": ["kids", "adult"],
+    "kind": "theme",
+    "type": "series",
+    "youtube": "https://youtu.be/viSpyJY_474?si=imDMnOnvX6DAs2XH",
+    "start": 0,
+    "end": 62
+  },
+  {
+    "title": "Včelka Mája",
+    "song": "Včelka Mája",
+    "artist": "Gott Karel",
+    "year": 1986,
+    "category": ["kids", "adult"],
+    "kind": "song",
+    "type": "series",
+    "youtube": "https://youtu.be/LdVoMNXKSsM?si=-poyXfatUgtqGwAM",
+    "start": 0,
+    "end": 72
+  },
+  {
+    "title": "Pelíšky",
+    "song": "Mě by jenom zajímalo",
+    "artist": "Kraus Jindřich",
+    "year": 1999,
+    "category": ["kids", "adult"],
+    "kind": "hláška",
+    "type": "film",
+    "youtube": "https://youtu.be/LdVoMNXKSsM?si=-poyXfatUgtqGwAM",
+    "start": 82,
+    "end": 96
+  }
+]
