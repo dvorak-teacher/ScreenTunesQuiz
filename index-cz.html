@@ -291,11 +291,11 @@
             <div id="score-buttons" class="score-buttons"></div>
 
             <div class="btn-group">
-                <button id="btn-play-pause" onclick="togglePlay()">▶️ Spustit znělku</button>
+                <button id="btn-play-pause" onclick="togglePlay()">▶️ Přehrát ukázku</button>
                 <button id="btn-stop" class="stop" onclick="stopPlayback()">⏮️ Na začátek</button>
                 <button id="btn-reveal" class="accent" onclick="revealAnswer()">👁️ Odhalit odpověď</button>
                 <button id="btn-undo" class="secondary" onclick="undoScore()" style="display:none;">↩️ Vrátit bod</button>
-                <button id="btn-next" class="success" onclick="nextRound()">➡️ Další znělka</button>
+                <button id="btn-next" class="success" onclick="nextRound()">➡️ Další ukázka</button>
             </div>
 
             <p id="player-status" class="subtitle" style="margin: 14px 0 6px; font-size: 0.9rem;">Připraveno</p>
@@ -331,6 +331,8 @@
     </div>
 </div>
 
+<!-- DATA: songs.js (obchází CORS na file://) -->
+<script src="songs.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
@@ -350,7 +352,7 @@
     // Filtry – výchozí vše zapnuto
     let typeFilter = new Set(['film', 'series']);
     let kindFilter = new Set(['theme', 'song', 'quote']);
-    let catFilter = { kids: 'any', adult: 'any', old: 'any' }; // 'any' | 'include' | 'exclude'
+    let catFilter = { kids: 'any', adult: 'any', old: 'any' };
 
     // Hra
     let teams = [];
@@ -361,6 +363,33 @@
     let roundResolved = false;
     let lastResolution = null;
 
+    // ============ HLÍDÁNÍ KONCE UKÁZKY ============
+    let endWatcherId = null;
+
+    function startEndWatcher() {
+        stopEndWatcher();
+        if (!currentSongData) return;
+        const endSeconds = (typeof currentSongData.end === 'number') ? currentSongData.end : null;
+        if (!endSeconds || endSeconds <= 0) return;
+
+        endWatcherId = setInterval(() => {
+            if (!isYtReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+            const t = ytPlayer.getCurrentTime();
+            if (t >= endSeconds) {
+                try { ytPlayer.pauseVideo(); } catch (e) {}
+                stopEndWatcher();
+                setPlayingState(false);
+            }
+        }, 150);
+    }
+
+    function stopEndWatcher() {
+        if (endWatcherId !== null) {
+            clearInterval(endWatcherId);
+            endWatcherId = null;
+        }
+    }
+
     // ============ POMOCNÁ: získat kinds pole (fallback na starý kind string) ============
     function getKinds(song) {
         if (Array.isArray(song.kinds)) return song.kinds;
@@ -369,11 +398,15 @@
     }
 
     // ============ NAČTENÍ DAT ============
-    const songsPromise = fetch('songs.json?v=' + Date.now())
-        .then(res => {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-        })
+    const dataPromise = window.SONGS_DATA
+        ? Promise.resolve(window.SONGS_DATA)
+        : fetch('songs.json?v=' + Date.now())
+            .then(res => {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            });
+
+    const songsPromise = dataPromise
         .then(data => {
             songsDB = {};
             if (Array.isArray(data)) {
@@ -418,7 +451,7 @@
             console.error('Chyba načítání songs.json:', err);
             songsLoaded = false;
             const el = document.getElementById('start-count');
-            el.textContent = '⚠️ Nepodařilo se načíst songs.json';
+            el.textContent = '⚠️ Nepodařilo se načíst data (songs.js ani songs.json)';
             el.classList.add('warn');
         });
 
@@ -434,11 +467,17 @@
                     if (pendingVideo) { ytPlayer.loadVideoById(pendingVideo); pendingVideo = null; }
                 },
                 onStateChange: (event) => {
-                    if (event.data === YT.PlayerState.PLAYING) setPlayingState(true);
-                    else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) setPlayingState(false);
+                    if (event.data === YT.PlayerState.PLAYING) {
+                        setPlayingState(true);
+                        startEndWatcher();
+                    } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                        setPlayingState(false);
+                        stopEndWatcher();
+                    }
                 },
                 onError: (e) => {
                     setPlayingState(false);
+                    stopEndWatcher();
                     document.getElementById('player-status').textContent = 'Video nelze přehrát (kód ' + e.data + ')';
                 }
             }
@@ -455,13 +494,10 @@
     function getFilteredIds() {
         return allSongIds.filter(id => {
             const s = songsDB[id];
-            // Typ: prázdný set = nic neprojde
             if (!s.type || !typeFilter.has(s.type)) return false;
-            // Druh: kinds pole; prázdný set = nic neprojde
             const kinds = getKinds(s);
             if (kinds.length === 0) return false;
             if (!kinds.some(k => kindFilter.has(k))) return false;
-            // Kategorie: třístavové (any / include / exclude)
             const cat = Array.isArray(s.category) ? s.category : [];
             if (catFilter.kids === 'include' && !cat.includes('kids')) return false;
             if (catFilter.kids === 'exclude' && cat.includes('kids')) return false;
@@ -514,7 +550,6 @@
         const el = document.getElementById('start-count');
         if (!songsLoaded) { el.textContent = 'Načítám…'; el.classList.remove('warn'); return; }
 
-        // Statické počty na chipech
         const count = (pred) => allSongIds.filter(id => pred(songsDB[id])).length;
         document.getElementById('count-film').textContent   = count(s => s.type === 'film');
         document.getElementById('count-series').textContent = count(s => s.type === 'series');
@@ -522,7 +557,6 @@
         document.getElementById('count-song').textContent   = count(s => getKinds(s).includes('song'));
         document.getElementById('count-quote').textContent  = count(s => getKinds(s).includes('quote'));
 
-        // Dynamický celkový počet podle aktuálního filtru
         const filtered = getFilteredIds().length;
         const total = allSongIds.length;
         if (filtered > 0) {
@@ -587,7 +621,6 @@
                 document.getElementById('player-status').textContent = 'Žádné položky neodpovídají filtru.';
                 return;
             }
-            // Auto-snížení kol, když je filtrovaných méně než zvolených kol
             roundsActual = Math.min(roundsTotal, filtered.length);
             if (roundsActual < roundsTotal) {
                 document.getElementById('player-status').textContent =
@@ -732,6 +765,7 @@
 
     // ============ PŘEHRÁVÁNÍ ============
     function loadSong(id) {
+        stopEndWatcher();
         currentSongId = id;
         currentSongData = songsDB[id];
         if (!currentSongData) {
@@ -748,7 +782,7 @@
             if (endSeconds !== null) loadConfig.endSeconds = endSeconds;
             if (isYtReady && ytPlayer) ytPlayer.loadVideoById(loadConfig);
             else pendingVideo = loadConfig;
-            document.getElementById('player-status').textContent = 'Spouštím písničku...';
+            document.getElementById('player-status').textContent = 'Spouštím ukázku...';
             setPlayingState(false);
         } else {
             document.getElementById('player-status').textContent = 'Chybí odkaz na YouTube.';
@@ -768,6 +802,7 @@
     }
 
     function stopPlayback() {
+        stopEndWatcher();
         if (isYtReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
             ytPlayer.pauseVideo();
             let startSeconds = 0;
@@ -796,10 +831,10 @@
         const btn = document.getElementById('btn-play-pause');
         const status = document.getElementById('player-status');
         if (playing) {
-            btn.textContent = '⏸️ Pozastavit znělku';
+            btn.textContent = '⏸️ Pozastavit';
             status.textContent = 'Právě hraje...';
         } else {
-            btn.textContent = '▶️ Spustit znělku';
+            btn.textContent = '▶️ Přehrát ukázku';
         }
     }
 

@@ -363,6 +363,33 @@
     let roundResolved = false;
     let lastResolution = null;
 
+    // ============ END WATCHER ============
+    let endWatcherId = null;
+
+    function startEndWatcher() {
+        stopEndWatcher();
+        if (!currentSongData) return;
+        const endSeconds = (typeof currentSongData.end === 'number') ? currentSongData.end : null;
+        if (!endSeconds || endSeconds <= 0) return;
+
+        endWatcherId = setInterval(() => {
+            if (!isYtReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+            const t = ytPlayer.getCurrentTime();
+            if (t >= endSeconds) {
+                try { ytPlayer.pauseVideo(); } catch (e) {}
+                stopEndWatcher();
+                setPlayingState(false);
+            }
+        }, 150);
+    }
+
+    function stopEndWatcher() {
+        if (endWatcherId !== null) {
+            clearInterval(endWatcherId);
+            endWatcherId = null;
+        }
+    }
+
     // ============ HELPER: get kinds array (fallback to old kind string) ============
     function getKinds(song) {
         if (Array.isArray(song.kinds)) return song.kinds;
@@ -371,7 +398,6 @@
     }
 
     // ============ DATA LOADING ============
-    // Priority: songs.js (window.SONGS_DATA) → fallback fetch('songs.json')
     const dataPromise = window.SONGS_DATA
         ? Promise.resolve(window.SONGS_DATA)
         : fetch('songs.json?v=' + Date.now())
@@ -441,11 +467,17 @@
                     if (pendingVideo) { ytPlayer.loadVideoById(pendingVideo); pendingVideo = null; }
                 },
                 onStateChange: (event) => {
-                    if (event.data === YT.PlayerState.PLAYING) setPlayingState(true);
-                    else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) setPlayingState(false);
+                    if (event.data === YT.PlayerState.PLAYING) {
+                        setPlayingState(true);
+                        startEndWatcher();
+                    } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                        setPlayingState(false);
+                        stopEndWatcher();
+                    }
                 },
                 onError: (e) => {
                     setPlayingState(false);
+                    stopEndWatcher();
                     document.getElementById('player-status').textContent = 'Cannot play video (code ' + e.data + ')';
                 }
             }
@@ -740,6 +772,7 @@
 
     // ============ PLAYBACK ============
     function loadSong(id) {
+        stopEndWatcher();
         currentSongId = id;
         currentSongData = songsDB[id];
         if (!currentSongData) {
@@ -776,6 +809,7 @@
     }
 
     function stopPlayback() {
+        stopEndWatcher();
         if (isYtReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
             ytPlayer.pauseVideo();
             let startSeconds = 0;
