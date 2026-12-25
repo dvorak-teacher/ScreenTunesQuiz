@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>ScreenTunes Quiz</title>
+    <style>
+        :root {
+            --bg: #0f172a; --card: #1e293b; --primary: #3b82f6; --primary-hover: #2563eb;
+            --accent: #f59e0b; --success: #10b981; --danger: #ef4444; --danger-hover: #dc2626;
+            --text: #f8fafc; --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        html, body { background-color: var(--bg); color: var(--text); width: 100%; min-height: 100dvh; }
+        body { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 0; overflow-y: auto; }
+        .container { background-color: var(--card); border-radius: 0; padding: 24px 18px 14px;
+            width: 100%; height: 100dvh; max-width: 100%; text-align: center;
+            display: flex; flex-direction: column; overflow-y: auto; flex-shrink: 0; }
+        @media (min-width: 520px) {
+            body { padding: 20px; }
+            .container { max-width: 480px; height: auto; min-height: 680px; max-height: 92dvh;
+                border-radius: 24px; padding: 32px 28px 18px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.4); }
+        }
+        .screen { display: none; flex: 1; flex-direction: column; justify-content: space-between; width: 100%; height: 100%; }
+        .screen.active { display: flex; }
+        .screen-main { flex: 1; display: flex; flex-direction: column; justify-content: center;
+            width: 100%; overflow-y: auto; padding: 8px 0; }
+
+        h1 { font-size: clamp(1.7rem, 7.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px;
+            line-height: 1.1; background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .game-tagline { font-size: 0.9rem; color: #93c5fd; font-weight: 600; margin-bottom: 20px;
+            letter-spacing: 2.5px; text-transform: uppercase; }
+        p.subtitle { color: var(--muted); margin-bottom: 14px; font-size: 1.1rem; }
+        .btn-group { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+        button { background-color: var(--primary); color: white; border: none; border-radius: 16px;
+            padding: 18px 22px; min-height: 60px; font-size: 1.2rem; font-weight: 700; cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s; width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 8px; }
+        button:active { transform: scale(0.98); }
+        button:hover { background-color: var(--primary-hover); }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+        button:disabled:hover { background-color: var(--primary); }
+        button:disabled:active { transform: none; }
+        button.accent { background-color: var(--accent); color: #0f172a; }
+        button.accent:hover { background-color: #d97706; }
+        button.success { background-color: var(--success); color: #0f172a; }
+        button.success:hover { background-color: #059669; }
+        button.stop { background-color: var(--danger); color: white; }
+        button.stop:hover { background-color: var(--danger-hover); }
+        button.secondary { background-color: #334155; color: var(--text); }
+        button.secondary:hover { background-color: #475569; }
+
+        .filter-section { margin: 4px 0 14px; padding: 14px 12px; background: rgba(255,255,255,0.03);
+            border-radius: 12px; border: 1px solid rgba(148,163,184,0.15); }
+        .filter-row { margin-bottom: 14px; }
+        .filter-row:last-of-type { margin-bottom: 0; }
+        .filter-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase;
+            letter-spacing: 1.2px; margin-bottom: 8px; font-weight: 600; }
+        .filter-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .filter-chips .chip { background-color: rgba(255,255,255,0.05);
+            border: 1.5px solid rgba(148,163,184,0.3); color: var(--muted); padding: 10px 12px;
+            border-radius: 99px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            transition: all 0.15s; min-height: auto; width: auto;
+            display: inline-flex; align-items: center; gap: 4px; }
+        .filter-chips .chip:hover { background-color: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.5); }
+        .filter-chips .chip.active { background-color: rgba(59,130,246,0.25); border-color: var(--primary); color: #bfdbfe; }
+        .chip-count { background: rgba(0,0,0,0.3); padding: 1px 6px; border-radius: 99px;
+            font-size: 0.72rem; font-weight: 600; opacity: 0.9; }
+        .chip-state { margin-left: 3px; font-size: 0.95rem; }
+
+        .chip.cat.cat-any { background-color: rgba(255,255,255,0.05);
+            border-color: rgba(148,163,184,0.3); color: var(--muted); }
+        .chip.cat.cat-include { background-color: rgba(16,185,129,0.25);
+            border-color: var(--success); color: #6ee7b7; }
+        .chip.cat.cat-exclude { background-color: rgba(239,68,68,0.25);
+            border-color: var(--danger); color: #fca5a5; }
+
+        .team-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; min-height: 36px; }
+        .team-item { display: inline-flex; align-items: center; gap: 6px; background: rgba(59,130,246,0.2);
+            border: 1px solid rgba(59,130,246,0.45); border-radius: 99px; padding: 5px 5px 5px 14px;
+            font-size: 0.88rem; font-weight: 600; color: #bfdbfe; }
+        .team-remove { width: 24px; height: 24px; min-height: auto; padding: 0; border-radius: 50%;
+            background: rgba(239,68,68,0.35); color: #fca5a5; font-size: 1rem; font-weight: 700; line-height: 1;
+            display: inline-flex; align-items: center; justify-content: center; }
+        .team-remove:hover:not(:disabled) { background: rgba(239,68,68,0.6); color: white; }
+        .team-add-row { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+        .team-add-row input { flex: 1; max-width: 190px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(148,163,184,0.3); color: var(--text); padding: 10px 14px;
+            border-radius: 10px; font-size: 0.92rem; font-family: inherit; outline: none; min-height: auto; }
+        .team-add-row input:focus { border-color: var(--primary); background: rgba(59,130,246,0.1); }
+        .team-add-row .chip { padding: 10px 14px; font-size: 0.88rem; }
+        .start-count { font-size: 0.82rem; color: var(--muted); margin-top: 10px; font-weight: 500; min-height: 1.2em; }
+        .start-count.warn { color: #f87171; }
+
+        .mode-badge { display: inline-block; align-self: center; background: rgba(59,130,246,0.25);
+            border: 1px solid rgba(147,197,253,0.4); color: #bfdbfe; padding: 8px 18px; border-radius: 99px;
+            font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.3px; }
+        .progress-counter { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; letter-spacing: 1px; }
+
+        .score-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase;
+            letter-spacing: 1px; font-weight: 600; margin-bottom: 6px; }
+        .score-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 14px; }
+        .score-empty { font-size: 0.85rem; color: var(--muted); padding: 8px 4px; }
+        .score-team-btn { background: rgba(16,185,129,0.15); border: 2px solid var(--success); color: #6ee7b7;
+            padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+            transition: all 0.15s; min-height: auto; width: auto; flex: 1 1 auto; min-width: 110px;
+            max-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .score-team-btn:hover:not(:disabled) { background: rgba(16,185,129,0.3); transform: translateY(-2px); }
+        .score-team-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+        .score-team-btn.scored { background: rgba(16,185,129,0.55); border-color: #10b981; color: white; opacity: 1; }
+        .score-count { background: rgba(0,0,0,0.35); padding: 2px 8px; border-radius: 99px;
+            font-size: 0.78rem; min-width: 22px; text-align: center; }
+        .score-nobody-btn { background: rgba(148,163,184,0.15); border: 2px solid rgba(148,163,184,0.4);
+            color: var(--muted); padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;
+            cursor: pointer; transition: all 0.15s; min-height: auto; width: auto; flex: 1 1 auto;
+            min-width: 110px; max-width: 200px; }
+        .score-nobody-btn:hover:not(:disabled) { background: rgba(148,163,184,0.25); color: var(--text); }
+        .score-nobody-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .score-nobody-btn.scored { background: rgba(148,163,184,0.45); border-color: rgba(148,163,184,0.7);
+            color: white; opacity: 1; }
+
+        .yt-bottom { width: 100%; max-width: 480px; padding: 16px 18px 24px;
+            display: flex; justify-content: center; flex-shrink: 0; }
+        @media (min-width: 520px) { .yt-bottom { padding: 20px 0 0; } }
+        .yt-wrapper { width: 100%; max-width: 420px; height: 236px; border-radius: 12px; overflow: hidden;
+            background: #000; box-shadow: 0 4px 12px rgba(0,0,0,0.3); flex-shrink: 0; position: relative; }
+        @media (max-width: 480px) { .yt-wrapper { height: 200px; } }
+        #yt-player, #yt-player iframe { width: 100% !important; height: 100% !important; }
+        .yt-wrapper iframe { filter: blur(30px) brightness(0.35) !important; pointer-events: none; }
+        .yt-wrapper::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.85);
+            pointer-events: none; border-radius: 12px; }
+
+        .answer-box { background: rgba(16,185,129,0.15); border: 2px solid var(--success);
+            border-radius: 16px; padding: 16px; margin: 12px 0 14px; display: none; text-align: center; }
+        .answer-box.visible { display: block; }
+        .answer-box .ans-item { font-size: 1rem; font-weight: 400; color: var(--muted); margin-bottom: 4px; transition: all 0.2s; }
+        .answer-box .ans-item.highlight { font-size: 2rem; font-weight: 800; color: #6ee7b7;
+            line-height: 1.2; margin-bottom: 10px; }
+        .answer-box #ans-year.highlight { font-size: 2.6rem; }
+
+        .podium { display: flex; justify-content: center; align-items: flex-end; gap: 10px;
+            margin: 16px 0; min-height: 200px; }
+        .podium-place { display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+            padding: 12px 8px; border-radius: 12px 12px 0 0; min-width: 90px; max-width: 130px;
+            text-align: center; border-bottom: none; }
+        .podium-place.first { background: linear-gradient(180deg, rgba(255,215,0,0.35), rgba(255,215,0,0.05));
+            border: 2px solid rgba(255,215,0,0.65); border-bottom: none; height: 170px; }
+        .podium-place.second { background: linear-gradient(180deg, rgba(192,192,192,0.35), rgba(192,192,192,0.05));
+            border: 2px solid rgba(192,192,192,0.65); border-bottom: none; height: 135px; }
+        .podium-place.third { background: linear-gradient(180deg, rgba(205,127,50,0.35), rgba(205,127,50,0.05));
+            border: 2px solid rgba(205,127,50,0.65); border-bottom: none; height: 105px; }
+        .podium-medal { font-size: 2rem; margin-bottom: 4px; }
+        .podium-name { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 4px; word-break: break-word; }
+        .podium-score { font-size: 1.4rem; font-weight: 800; color: #ffd700; }
+        .ranking-list { margin: 12px 0; text-align: left; }
+        .ranking-item { display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 14px; background: rgba(255,255,255,0.05); border-radius: 10px;
+            margin-bottom: 6px; font-size: 0.95rem; }
+        .ranking-item .place { font-weight: 700; color: var(--muted); margin-right: 10px; }
+        .ranking-item .name { flex: 1; font-weight: 600; }
+        .ranking-item .score { font-weight: 800; color: #ffd700; }
+
+        .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 16px;
+            padding-top: 12px; border-top: 1px solid rgba(148,163,184,0.15); flex-shrink: 0; }
+        .footer-links { display: flex; gap: 16px; align-items: center; }
+        .link-subtle { background: none; border: none; color: var(--muted); font-size: 0.95rem; font-weight: 500;
+            padding: 8px 4px; min-height: auto; width: auto; cursor: pointer; text-decoration: underline;
+            text-underline-offset: 3px; opacity: 0.85; transition: opacity 0.2s, color 0.2s; }
+        .link-subtle:hover { background: none; color: var(--text); opacity: 1; }
+        .brand-mark-inline { position: relative; width: 36px; height: 36px; opacity: 0.65; user-select: none; flex-shrink: 0; }
+        .brand-mark-inline .letter-d { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            font-family: Arial, sans-serif; font-style: italic; font-size: 30px; color: var(--muted); }
+        .brand-mark-inline .letter-l { position: absolute; top: 52%; left: 48%; transform: translate(-50%, -50%);
+            font-family: Arial, sans-serif; font-style: italic; font-size: 13px; color: var(--muted); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. START SCREEN -->
+    <div id="screen-start" class="screen active">
+        <div class="screen-main">
+            <h1>ScreenTunes Quiz</h1>
+            <div class="game-tagline">Music from the Screen</div>
+
+            <div class="filter-section">
+                <!-- TYPE -->
+                <div class="filter-row">
+                    <div class="filter-label">Type</div>
+                    <div class="filter-chips">
+                        <button class="chip type active" data-type="film" onclick="toggleType('film')">
+                            🎬 Film <span class="chip-count" id="count-film">0</span>
+                        </button>
+                        <button class="chip type active" data-type="series" onclick="toggleType('series')">
+                            📺 Series <span class="chip-count" id="count-series">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KIND -->
+                <div class="filter-row">
+                    <div class="filter-label">Kind</div>
+                    <div class="filter-chips">
+                        <button class="chip kind active" data-kind="theme" onclick="toggleKind('theme')">
+                            🎵 Theme <span class="chip-count" id="count-theme">0</span>
+                        </button>
+                        <button class="chip kind active" data-kind="song" onclick="toggleKind('song')">
+                            🎤 Song <span class="chip-count" id="count-song">0</span>
+                        </button>
+                        <button class="chip kind active" data-kind="quote" onclick="toggleKind('quote')">
+                            💬 Quote <span class="chip-count" id="count-quote">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CATEGORY -->
+                <div class="filter-row">
+                    <div class="filter-label">Category <span style="text-transform:none; letter-spacing:0; font-weight:400; opacity:.7;">(click = ⚪ → ✅ → ❌)</span></div>
+                    <div class="filter-chips">
+                        <button class="chip cat cat-any" data-cat="kids" onclick="cycleCat('kids')">
+                            🧒 For Kids <span class="chip-state" id="state-kids">⚪</span>
+                        </button>
+                        <button class="chip cat cat-any" data-cat="adult" onclick="cycleCat('adult')">
+                            🎬 For Adults <span class="chip-state" id="state-adult">⚪</span>
+                        </button>
+                        <button class="chip cat cat-any" data-cat="old" onclick="cycleCat('old')">
+                            📽️ For Connoisseurs <span class="chip-state" id="state-old">⚪</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TEAMS -->
+                <div class="filter-row">
+                    <div class="filter-label">Teams</div>
+                    <div id="team-list" class="team-list"></div>
+                    <div class="team-add-row">
+                        <input type="text" id="team-input" placeholder="Team name" maxlength="20"
+                               onkeydown="if(event.key==='Enter'){event.preventDefault();addTeam();}">
+                        <button class="chip" onclick="addTeam()">+ Add</button>
+                    </div>
+                </div>
+
+                <!-- ROUNDS -->
+                <div class="filter-row">
+                    <div class="filter-label">Rounds</div>
+                    <div class="filter-chips">
+                        <button class="chip round-chip" data-rounds="5" onclick="setRounds(5)">5</button>
+                        <button class="chip round-chip active" data-rounds="10" onclick="setRounds(10)">10</button>
+                        <button class="chip round-chip" data-rounds="15" onclick="setRounds(15)">15</button>
+                        <button class="chip round-chip" data-rounds="20" onclick="setRounds(20)">20</button>
+                    </div>
+                </div>
+
+                <div class="start-count" id="start-count">Loading…</div>
+            </div>
+
+            <p class="subtitle">What will be guessed throughout the game?</p>
+            <div class="btn-group">
+                <button class="mode-btn" onclick="selectMode('Rok vydání')">📅 Release Year</button>
+                <button class="mode-btn" onclick="selectMode('Název pohádky / filmu')">🎬 Title</button>
+                <button class="mode-btn" onclick="selectMode('Interpret originální verze')">🎤 Original Artist</button>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="footer-links">
+                <button class="link-subtle" onclick="exitGame()">Quit Game</button>
+            </div>
+            <div class="brand-mark-inline" aria-label="LD">
+                <span class="letter-d">D</span><span class="letter-l">L</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. PLAYER SCREEN -->
+    <div id="screen-player" class="screen">
+        <div class="screen-main">
+            <div class="mode-badge" id="player-mode-label">Guessing: ...</div>
+            <div class="progress-counter" id="progress-counter">Round 0 / 10</div>
+
+            <div id="answer-box" class="answer-box">
+                <div id="ans-year" class="ans-item"></div>
+                <div id="ans-title" class="ans-item"></div>
+                <div id="ans-song" class="ans-item" style="font-style: italic;"></div>
+                <div id="ans-artist" class="ans-item"></div>
+            </div>
+
+            <div class="score-label">Who guessed it?</div>
+            <div id="score-buttons" class="score-buttons"></div>
+
+            <div class="btn-group">
+                <button id="btn-play-pause" onclick="togglePlay()">▶️ Play Clip</button>
+                <button id="btn-stop" class="stop" onclick="stopPlayback()">⏮️ Restart</button>
+                <button id="btn-reveal" class="accent" onclick="revealAnswer()">👁️ Reveal Answer</button>
+                <button id="btn-undo" class="secondary" onclick="undoScore()" style="display:none;">↩️ Undo Point</button>
+                <button id="btn-next" class="success" onclick="nextRound()">➡️ Next Clip</button>
+            </div>
+
+            <p id="player-status" class="subtitle" style="margin: 14px 0 6px; font-size: 0.9rem;">Ready</p>
+        </div>
+        <div class="card-footer">
+            <div class="footer-links">
+                <button class="link-subtle" onclick="goHome()">← Change Mode</button>
+                <button class="link-subtle" onclick="restartGame()">🔄 Restart</button>
+            </div>
+            <div class="brand-mark-inline" aria-label="LD">
+                <span class="letter-d">D</span><span class="letter-l">L</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. END SCREEN -->
+    <div id="screen-end" class="screen">
+        <div class="screen-main">
+            <h1>🏆 Game Over</h1>
+            <div id="podium" class="podium"></div>
+            <div id="ranking-list" class="ranking-list"></div>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="success" onclick="restartGame()">🔄 Play Again</button>
+                <button class="accent" onclick="goHome()">🏠 Back to Start</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="yt-bottom">
+    <div class="yt-wrapper">
+        <div id="yt-player"></div>
+    </div>
+</div>
+
+<!-- DATA: songs.js (bypasses CORS on file://) -->
+<script src="songs.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+    // ============ STATE ============
+    let currentMode = 'Rok vydání';
+    let songsDB = {};
+    let allSongIds = [];
+    let playedIds = [];
+    let currentSongId = null;
+    let currentSongData = null;
+    let ytPlayer = null;
+    let isPlaying = false;
+    let isYtReady = false;
+    let pendingVideo = null;
+    let songsLoaded = false;
+
+    // Filters – default all on
+    let typeFilter = new Set(['film', 'series']);
+    let kindFilter = new Set(['theme', 'song', 'quote']);
+    let catFilter = { kids: 'any', adult: 'any', old: 'any' };
+
+    // Game
+    let teams = [];
+    let nextTeamId = 1;
+    let roundsTotal = 10;
+    let roundsActual = 10;
+    let roundIndex = 0;
+    let roundResolved = false;
+    let lastResolution = null;
+
+    // ============ HELPER: get kinds array (fallback to old kind string) ============
+    function getKinds(song) {
+        if (Array.isArray(song.kinds)) return song.kinds;
+        if (typeof song.kind === 'string' && song.kind) return [song.kind];
+        return [];
+    }
+
+    // ============ DATA LOADING ============
+    // Priority: songs.js (window.SONGS_DATA) → fallback fetch('songs.json')
+    const dataPromise = window.SONGS_DATA
+        ? Promise.resolve(window.SONGS_DATA)
+        : fetch('songs.json?v=' + Date.now())
+            .then(res => {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            });
+
+    const songsPromise = dataPromise
+        .then(data => {
+            songsDB = {};
+            if (Array.isArray(data)) {
+                data.forEach((item, i) => { songsDB[i] = item; });
+            } else {
+                songsDB = data;
+            }
+            allSongIds = Object.keys(songsDB);
+            songsLoaded = true;
+
+            // ── Data diagnostics ──
+            const total = allSongIds.length;
+            let brokenYt = 0, missingKinds = 0, missingCat = 0;
+            const kindCounts = { theme: 0, song: 0, quote: 0 };
+            allSongIds.forEach(id => {
+                const s = songsDB[id];
+                if (!s.youtube || !/youtu/i.test(s.youtube)) brokenYt++;
+                const k = getKinds(s);
+                if (k.length === 0) missingKinds++;
+                k.forEach(x => { if (kindCounts[x] !== undefined) kindCounts[x]++; });
+                if (!Array.isArray(s.category) || s.category.length === 0) missingCat++;
+            });
+            console.log(`📊 Loaded ${total} items:`,
+                `Theme=${kindCounts.theme}, Song=${kindCounts.song}, Quote=${kindCounts.quote}`,
+                `| no YouTube URL: ${brokenYt}`,
+                `| no kinds: ${missingKinds}`,
+                `| no category: ${missingCat}`
+            );
+            if (brokenYt > 0) {
+                console.warn(`⚠️ ${brokenYt} items have no valid YouTube URL – probably old/broken songs.json. Use the new converter.`);
+            }
+            if (missingKinds > 0) {
+                console.warn(`⚠️ ${missingKinds} items have no 'kinds' array – they can't be filtered by Kind.`);
+            }
+            if (kindCounts.song === 0 && total > 0) {
+                console.warn(`⚠️ No item has 'song' in kinds – probably importer bug (column "Píseň" collision).`);
+            }
+
+            updateStartCount();
+        })
+        .catch(err => {
+            console.error('Error loading songs.json:', err);
+            songsLoaded = false;
+            const el = document.getElementById('start-count');
+            el.textContent = '⚠️ Failed to load data (songs.js or songs.json)';
+            el.classList.add('warn');
+        });
+
+    // ============ YOUTUBE API ============
+    function onYouTubeIframeAPIReady() {
+        ytPlayer = new YT.Player('yt-player', {
+            width: '420', height: '236',
+            playerVars: { autoplay: 1, controls: 0, playsinline: 1, rel: 0,
+                modestbranding: 1, iv_load_policy: 3, origin: window.location.origin },
+            events: {
+                onReady: () => {
+                    isYtReady = true;
+                    if (pendingVideo) { ytPlayer.loadVideoById(pendingVideo); pendingVideo = null; }
+                },
+                onStateChange: (event) => {
+                    if (event.data === YT.PlayerState.PLAYING) setPlayingState(true);
+                    else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) setPlayingState(false);
+                },
+                onError: (e) => {
+                    setPlayingState(false);
+                    document.getElementById('player-status').textContent = 'Cannot play video (code ' + e.data + ')';
+                }
+            }
+        });
+    }
+
+    // ============ SCREENS ============
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    // ============ FILTERS ============
+    function getFilteredIds() {
+        return allSongIds.filter(id => {
+            const s = songsDB[id];
+            if (!s.type || !typeFilter.has(s.type)) return false;
+            const kinds = getKinds(s);
+            if (kinds.length === 0) return false;
+            if (!kinds.some(k => kindFilter.has(k))) return false;
+            const cat = Array.isArray(s.category) ? s.category : [];
+            if (catFilter.kids === 'include' && !cat.includes('kids')) return false;
+            if (catFilter.kids === 'exclude' && cat.includes('kids')) return false;
+            if (catFilter.adult === 'include' && !cat.includes('adult')) return false;
+            if (catFilter.adult === 'exclude' && cat.includes('adult')) return false;
+            if (catFilter.old === 'include' && !cat.includes('old')) return false;
+            if (catFilter.old === 'exclude' && cat.includes('old')) return false;
+            return true;
+        });
+    }
+
+    function toggleType(t) {
+        if (typeFilter.has(t)) typeFilter.delete(t);
+        else typeFilter.add(t);
+        document.querySelectorAll('.chip.type').forEach(c =>
+            c.classList.toggle('active', typeFilter.has(c.dataset.type)));
+        updateStartCount();
+    }
+
+    function toggleKind(k) {
+        if (kindFilter.has(k)) kindFilter.delete(k);
+        else kindFilter.add(k);
+        document.querySelectorAll('.chip.kind').forEach(c =>
+            c.classList.toggle('active', kindFilter.has(c.dataset.kind)));
+        updateStartCount();
+    }
+
+    function cycleCat(cat) {
+        const states = ['any', 'include', 'exclude'];
+        const next = states[(states.indexOf(catFilter[cat]) + 1) % 3];
+        catFilter[cat] = next;
+        document.querySelectorAll('.chip.cat').forEach(c => {
+            if (c.dataset.cat === cat) {
+                c.classList.remove('cat-any', 'cat-include', 'cat-exclude');
+                c.classList.add('cat-' + next);
+                c.querySelector('.chip-state').textContent =
+                    next === 'any' ? '⚪' : (next === 'include' ? '✅' : '❌');
+            }
+        });
+        updateStartCount();
+    }
+
+    function setRounds(n) {
+        roundsTotal = n;
+        document.querySelectorAll('.chip.round-chip').forEach(c =>
+            c.classList.toggle('active', Number(c.dataset.rounds) === n));
+    }
+
+    function updateStartCount() {
+        const el = document.getElementById('start-count');
+        if (!songsLoaded) { el.textContent = 'Loading…'; el.classList.remove('warn'); return; }
+
+        const count = (pred) => allSongIds.filter(id => pred(songsDB[id])).length;
+        document.getElementById('count-film').textContent   = count(s => s.type === 'film');
+        document.getElementById('count-series').textContent = count(s => s.type === 'series');
+        document.getElementById('count-theme').textContent  = count(s => getKinds(s).includes('theme'));
+        document.getElementById('count-song').textContent   = count(s => getKinds(s).includes('song'));
+        document.getElementById('count-quote').textContent  = count(s => getKinds(s).includes('quote'));
+
+        const filtered = getFilteredIds().length;
+        const total = allSongIds.length;
+        if (filtered > 0) {
+            el.textContent = `🎵 Available: ${filtered} of ${total}`;
+            el.classList.remove('warn');
+        } else {
+            el.textContent = `⚠️ No items match the filter (0 of ${total})`;
+            el.classList.add('warn');
+        }
+        document.querySelectorAll('.mode-btn').forEach(b => b.disabled = filtered === 0);
+    }
+
+    // ============ TEAMS ============
+    function renderTeams() {
+        const list = document.getElementById('team-list');
+        list.innerHTML = '';
+        teams.forEach(t => {
+            const item = document.createElement('div');
+            item.className = 'team-item';
+            const name = document.createElement('span');
+            name.textContent = t.name;
+            const btn = document.createElement('button');
+            btn.className = 'team-remove';
+            btn.textContent = '×';
+            btn.title = 'Remove team';
+            btn.onclick = () => removeTeam(t.id);
+            item.appendChild(name);
+            item.appendChild(btn);
+            list.appendChild(item);
+        });
+    }
+
+    function addTeam() {
+        const input = document.getElementById('team-input');
+        const name = input.value.trim();
+        if (!name) return;
+        if (teams.some(t => t.name.toLowerCase() === name.toLowerCase())) { input.value = ''; return; }
+        teams.push({ id: nextTeamId++, name: name, score: 0 });
+        input.value = '';
+        renderTeams();
+    }
+
+    function removeTeam(id) {
+        teams = teams.filter(t => t.id !== id);
+        renderTeams();
+    }
+
+    // ============ GAME START ============
+    function selectMode(mode) {
+        currentMode = mode;
+        const label = getModeIcon(mode) + ' Guessing: ' + getModeLabel(mode);
+        document.getElementById('player-mode-label').textContent = label;
+        roundIndex = 0;
+        playedIds = [];
+        lastResolution = null;
+        teams.forEach(t => t.score = 0);
+        stopPlayback();
+        showScreen('screen-player');
+        songsPromise.then(() => {
+            const filtered = getFilteredIds();
+            if (filtered.length === 0) {
+                document.getElementById('player-status').textContent = 'No items match the filter.';
+                return;
+            }
+            roundsActual = Math.min(roundsTotal, filtered.length);
+            if (roundsActual < roundsTotal) {
+                document.getElementById('player-status').textContent =
+                    `Rounds reduced to ${roundsActual} (available: ${filtered.length}).`;
+            }
+            startRound();
+        });
+    }
+
+    function getModeLabel(mode) {
+        if (mode.includes('Rok')) return 'Release Year';
+        if (mode.includes('Název')) return 'Title';
+        if (mode.includes('Interpret')) return 'Original Artist';
+        return mode;
+    }
+
+    function startRound() {
+        roundIndex++;
+        if (roundIndex > roundsActual) { endGame(); return; }
+        roundResolved = (teams.length === 0);
+        lastResolution = null;
+        document.getElementById('btn-undo').style.display = 'none';
+        document.getElementById('answer-box').classList.remove('visible');
+        document.getElementById('btn-reveal').style.display = 'flex';
+        updateProgress();
+        renderScoreButtons();
+        pickSong();
+    }
+
+    function pickSong() {
+        const filtered = getFilteredIds();
+        if (filtered.length === 0) {
+            document.getElementById('player-status').textContent = 'No items match the filter.';
+            return;
+        }
+        const remaining = filtered.filter(id => !playedIds.includes(id));
+        if (remaining.length === 0) { playedIds = []; }
+        const pool = remaining.length > 0 ? remaining : filtered;
+        const id = pool[Math.floor(Math.random() * pool.length)];
+        playedIds.push(id);
+        loadSong(id);
+    }
+
+    function updateProgress() {
+        document.getElementById('progress-counter').textContent = `Round ${roundIndex} / ${roundsActual}`;
+    }
+
+    function getModeIcon(mode) {
+        if (mode.includes('Rok')) return '📅';
+        if (mode.includes('Název')) return '🎬';
+        if (mode.includes('Interpret')) return '🎤';
+        return '🎵';
+    }
+
+    function goHome() {
+        stopPlayback();
+        showScreen('screen-start');
+        updateStartCount();
+    }
+
+    function restartGame() {
+        if (!currentMode) return;
+        selectMode(currentMode);
+    }
+
+    function exitGame() {
+        stopPlayback();
+        window.close();
+        setTimeout(() => {
+            if (!window.closed) alert('You can now close this browser tab to end the game.');
+        }, 200);
+    }
+
+    // ============ SCORING ============
+    function renderScoreButtons() {
+        const wrap = document.getElementById('score-buttons');
+        wrap.innerHTML = '';
+        if (teams.length === 0) {
+            const p = document.createElement('div');
+            p.className = 'score-empty';
+            p.textContent = 'Add teams on the start screen to enable scoring.';
+            wrap.appendChild(p);
+            return;
+        }
+        teams.forEach(t => {
+            const b = document.createElement('button');
+            b.className = 'score-team-btn';
+            const name = document.createElement('span');
+            name.textContent = t.name;
+            const cnt = document.createElement('span');
+            cnt.className = 'score-count';
+            cnt.textContent = t.score;
+            b.appendChild(name);
+            b.appendChild(cnt);
+            b.disabled = roundResolved;
+            if (roundResolved && lastResolution && lastResolution.teamId === t.id)
+                b.classList.add('scored');
+            b.onclick = () => awardPoint(t.id);
+            wrap.appendChild(b);
+        });
+        const nb = document.createElement('button');
+        nb.className = 'score-nobody-btn';
+        nb.textContent = '🤷 Nobody knew';
+        nb.disabled = roundResolved;
+        if (roundResolved && lastResolution && lastResolution.teamId === null)
+            nb.classList.add('scored');
+        nb.onclick = nobodyScored;
+        wrap.appendChild(nb);
+    }
+
+    function awardPoint(teamId) {
+        if (roundResolved) return;
+        const t = teams.find(x => x.id === teamId);
+        if (!t) return;
+        t.score++;
+        roundResolved = true;
+        lastResolution = { teamId: teamId };
+        afterResolution();
+    }
+
+    function nobodyScored() {
+        if (roundResolved) return;
+        roundResolved = true;
+        lastResolution = { teamId: null };
+        afterResolution();
+    }
+
+    function afterResolution() {
+        renderScoreButtons();
+        document.getElementById('btn-undo').style.display = 'flex';
+    }
+
+    function undoScore() {
+        if (!roundResolved || !lastResolution) return;
+        if (lastResolution.teamId !== null) {
+            const t = teams.find(x => x.id === lastResolution.teamId);
+            if (t && t.score > 0) t.score--;
+        }
+        roundResolved = false;
+        lastResolution = null;
+        document.getElementById('btn-undo').style.display = 'none';
+        renderScoreButtons();
+    }
+
+    function nextRound() {
+        stopPlayback();
+        startRound();
+    }
+
+    // ============ PLAYBACK ============
+    function loadSong(id) {
+        currentSongId = id;
+        currentSongData = songsDB[id];
+        if (!currentSongData) {
+            document.getElementById('player-status').textContent = 'Clip not found.';
+            return;
+        }
+        const ytUrl = currentSongData.youtube || currentSongData.url || '';
+        const ytParams = extractYouTubeParams(ytUrl);
+        const startSeconds = (typeof currentSongData.start === 'number') ? currentSongData.start : ytParams.startSeconds;
+        const endSeconds = (typeof currentSongData.end === 'number') ? currentSongData.end : ytParams.endSeconds;
+        if (ytParams.videoId) {
+            const loadConfig = { videoId: ytParams.videoId };
+            if (startSeconds !== null) loadConfig.startSeconds = startSeconds;
+            if (endSeconds !== null) loadConfig.endSeconds = endSeconds;
+            if (isYtReady && ytPlayer) ytPlayer.loadVideoById(loadConfig);
+            else pendingVideo = loadConfig;
+            document.getElementById('player-status').textContent = 'Loading clip...';
+            setPlayingState(false);
+        } else {
+            document.getElementById('player-status').textContent = 'Missing YouTube link.';
+        }
+    }
+
+    function extractYouTubeParams(url) {
+        if (!url) return { videoId: null, startSeconds: null, endSeconds: null };
+        const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const videoId = m ? m[1] : null;
+        let startSeconds = null, endSeconds = null;
+        const startMatch = url.match(/[?&](?:t|start)=(\d+)/);
+        if (startMatch) startSeconds = parseInt(startMatch[1], 10);
+        const endMatch = url.match(/[?&]end=(\d+)/);
+        if (endMatch) endSeconds = parseInt(endMatch[1], 10);
+        return { videoId, startSeconds, endSeconds };
+    }
+
+    function stopPlayback() {
+        if (isYtReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+            ytPlayer.pauseVideo();
+            let startSeconds = 0;
+            if (currentSongData) {
+                const ytUrl = currentSongData.youtube || currentSongData.url || '';
+                const ytParams = extractYouTubeParams(ytUrl);
+                if (typeof currentSongData.start === 'number') startSeconds = currentSongData.start;
+                else if (ytParams.startSeconds !== null) startSeconds = ytParams.startSeconds;
+            }
+            try { ytPlayer.seekTo(startSeconds, true); } catch (e) {}
+        }
+        setPlayingState(false);
+    }
+
+    function togglePlay() {
+        if (!isYtReady || !ytPlayer) {
+            document.getElementById('player-status').textContent = 'YouTube player is still loading...';
+            return;
+        }
+        if (isPlaying) ytPlayer.pauseVideo();
+        else ytPlayer.playVideo();
+    }
+
+    function setPlayingState(playing) {
+        isPlaying = playing;
+        const btn = document.getElementById('btn-play-pause');
+        const status = document.getElementById('player-status');
+        if (playing) {
+            btn.textContent = '⏸️ Pause';
+            status.textContent = 'Now playing...';
+        } else {
+            btn.textContent = '▶️ Play Clip';
+        }
+    }
+
+    // ============ REVEAL ANSWER ============
+    function revealAnswer() {
+        if (!currentSongData) return;
+        const box = document.getElementById('answer-box');
+        const elYear = document.getElementById('ans-year');
+        const elTitle = document.getElementById('ans-title');
+        const elSong = document.getElementById('ans-song');
+        const elArtist = document.getElementById('ans-artist');
+
+        elYear.textContent = currentSongData.year || '-';
+        elTitle.textContent = currentSongData.title || '-';
+        elSong.textContent = currentSongData.song && currentSongData.song !== '-'
+            ? `"${currentSongData.song}"` : '';
+        elArtist.textContent = (currentSongData.artist && currentSongData.artist.trim()) ? currentSongData.artist : '-';
+
+        [elYear, elTitle, elSong, elArtist].forEach(el => el.classList.remove('highlight'));
+        if (currentMode.includes('Rok')) { elYear.classList.add('highlight'); box.prepend(elYear); }
+        else if (currentMode.includes('Název')) { elTitle.classList.add('highlight'); box.prepend(elTitle); }
+        else if (currentMode.includes('Interpret')) { elArtist.classList.add('highlight'); box.prepend(elArtist); }
+
+        box.classList.add('visible');
+        document.getElementById('btn-reveal').style.display = 'none';
+    }
+
+    // ============ END GAME ============
+    function endGame() {
+        stopPlayback();
+        showScreen('screen-end');
+        const sorted = [...teams].sort((a, b) => b.score - a.score);
+        const podium = document.getElementById('podium');
+        const ranking = document.getElementById('ranking-list');
+        podium.innerHTML = '';
+        ranking.innerHTML = '';
+
+        if (sorted.length === 0) {
+            ranking.innerHTML = '<div class="ranking-item"><span class="name">Played without teams 🙂</span></div>';
+            return;
+        }
+        const top = sorted.slice(0, 3);
+        const visual = [];
+        if (top[1]) visual.push({ t: top[1], cls: 'second', medal: '🥈' });
+        if (top[0]) visual.push({ t: top[0], cls: 'first', medal: '🥇' });
+        if (top[2]) visual.push({ t: top[2], cls: 'third', medal: '🥉' });
+
+        visual.forEach(v => {
+            const d = document.createElement('div');
+            d.className = 'podium-place ' + v.cls;
+            const medal = document.createElement('div'); medal.className = 'podium-medal'; medal.textContent = v.medal;
+            const name = document.createElement('div'); name.className = 'podium-name'; name.textContent = v.t.name;
+            const score = document.createElement('div'); score.className = 'podium-score'; score.textContent = v.t.score;
+            d.appendChild(medal); d.appendChild(name); d.appendChild(score);
+            podium.appendChild(d);
+        });
+
+        sorted.forEach((t, i) => {
+            const row = document.createElement('div');
+            row.className = 'ranking-item';
+            const place = document.createElement('span'); place.className = 'place'; place.textContent = (i + 1) + '.';
+            const name = document.createElement('span'); name.className = 'name'; name.textContent = t.name;
+            const score = document.createElement('span'); score.className = 'score'; score.textContent = t.score + ' pts';
+            row.appendChild(place); row.appendChild(name); row.appendChild(score);
+            ranking.appendChild(row);
+        });
+    }
+</script>
+
+</body>
+</html>
