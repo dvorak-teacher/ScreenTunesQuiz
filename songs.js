@@ -2810,9 +2810,9 @@ window.SONGS_DATA = [
       "adult"
     ],
     "type": "film",
-    "youtube": "https://www.youtube.com/watch?v=aEkZanwgsT0&start=86&end=96",
+    "youtube": "https://youtu.be/_v0jVmGNNkI?si=hIb9i9oYCjJDMWoR",
     "start": 86,
-    "end": 100
+    "end": 96
   },
   {
     "title": "Rozmarné léto",
