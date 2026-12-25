@@ -11,7 +11,7 @@
             --accent: #f59e0b; --success: #10b981; --text: #f8fafc; --muted: #94a3b8;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        html, body { background: var(--bg); color: var(--text); width: 100%; min-height: 100dvh; }
+        html, body { background-color: var(--bg); color: var(--text); width: 100%; min-height: 100dvh; }
         body { display: flex; flex-direction: column; align-items: center; justify-content: center;
                padding: 20px; }
 
@@ -58,6 +58,21 @@
         .footer { color: var(--muted); font-size: 0.78rem; line-height: 1.6; margin-top: 24px; }
         .footer a { color: #60a5fa; text-decoration: none; }
         .footer a:hover { text-decoration: underline; }
+
+        /* Monogram vpravo dole (fixed) */
+        .brand-mark-inline { position: fixed; bottom: 16px; right: 16px;
+            width: 36px; height: 36px; opacity: 0.65;
+            user-select: none; pointer-events: none; z-index: 10; }
+        .brand-mark-inline .letter-d { position: absolute; inset: 0; display: flex;
+            align-items: center; justify-content: center;
+            font-family: Arial, sans-serif; font-style: italic; font-size: 30px; color: var(--muted); }
+        .brand-mark-inline .letter-l { position: absolute; top: 52%; left: 48%;
+            transform: translate(-50%, -50%);
+            font-family: Arial, sans-serif; font-style: italic; font-size: 13px; color: var(--muted); }
+
+        @media (min-width: 520px) {
+            .brand-mark-inline { bottom: 24px; right: 24px; }
+        }
     </style>
 </head>
 <body>
@@ -89,6 +104,11 @@
         Vědomostní hra o znělkách, písních a hláškách z českých filmů a seriálů.<br>
         A trivia game about themes, songs and quotes from Czech films and TV series.
     </div>
+</div>
+
+<!-- Monogram -->
+<div class="brand-mark-inline" aria-label="LD">
+    <span class="letter-d">D</span><span class="letter-l">L</span>
 </div>
 
 <!-- Data (pro statistiky) -->
