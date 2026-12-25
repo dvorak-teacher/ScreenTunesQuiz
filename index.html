@@ -291,11 +291,11 @@
             <div id="score-buttons" class="score-buttons"></div>
 
             <div class="btn-group">
-                <button id="btn-play-pause" onclick="togglePlay()">▶️ Spustit písničku</button>
+                <button id="btn-play-pause" onclick="togglePlay()">▶️ Přehrát ukázku</button>
                 <button id="btn-stop" class="stop" onclick="stopPlayback()">⏮️ Na začátek</button>
                 <button id="btn-reveal" class="accent" onclick="revealAnswer()">👁️ Odhalit odpověď</button>
                 <button id="btn-undo" class="secondary" onclick="undoScore()" style="display:none;">↩️ Vrátit bod</button>
-                <button id="btn-next" class="success" onclick="nextRound()">➡️ Další písnička</button>
+                <button id="btn-next" class="success" onclick="nextRound()">➡️ Další ukázka</button>
             </div>
 
             <p id="player-status" class="subtitle" style="margin: 14px 0 6px; font-size: 0.9rem;">Připraveno</p>
@@ -796,10 +796,10 @@
         const btn = document.getElementById('btn-play-pause');
         const status = document.getElementById('player-status');
         if (playing) {
-            btn.textContent = '⏸️ Pozastavit písničku';
+            btn.textContent = '⏸️ Pozastavit ukázku';
             status.textContent = 'Právě hraje...';
         } else {
-            btn.textContent = '▶️ Spustit písničku';
+            btn.textContent = '▶️ Přehrát ukázku';
         }
     }
 
