@@ -361,6 +361,13 @@
     let roundResolved = false;
     let lastResolution = null;
 
+    // ============ POMOCNÁ: získat kinds pole (fallback na starý kind string) ============
+    function getKinds(song) {
+        if (Array.isArray(song.kinds)) return song.kinds;
+        if (typeof song.kind === 'string' && song.kind) return [song.kind];
+        return [];
+    }
+
     // ============ NAČTENÍ DAT ============
     const songsPromise = fetch('songs.json?v=' + Date.now())
         .then(res => {
@@ -376,6 +383,35 @@
             }
             allSongIds = Object.keys(songsDB);
             songsLoaded = true;
+
+            // ── Diagnostika dat ──
+            const total = allSongIds.length;
+            let brokenYt = 0, missingKinds = 0, missingCat = 0;
+            const kindCounts = { theme: 0, song: 0, quote: 0 };
+            allSongIds.forEach(id => {
+                const s = songsDB[id];
+                if (!s.youtube || !/youtu/i.test(s.youtube)) brokenYt++;
+                const k = getKinds(s);
+                if (k.length === 0) missingKinds++;
+                k.forEach(x => { if (kindCounts[x] !== undefined) kindCounts[x]++; });
+                if (!Array.isArray(s.category) || s.category.length === 0) missingCat++;
+            });
+            console.log(`📊 Načteno ${total} položek:`,
+                `Znělka=${kindCounts.theme}, Píseň=${kindCounts.song}, Hláška=${kindCounts.quote}`,
+                `| bez YouTube URL: ${brokenYt}`,
+                `| bez kinds: ${missingKinds}`,
+                `| bez category: ${missingCat}`
+            );
+            if (brokenYt > 0) {
+                console.warn(`⚠️ ${brokenYt} položek nemá platnou YouTube URL – pravděpodobně starý/rozbitý songs.json. Použij nový importér.`);
+            }
+            if (missingKinds > 0) {
+                console.warn(`⚠️ ${missingKinds} položek nemá 'kinds' pole – hra je nebude moct filtrovat podle Druhu.`);
+            }
+            if (kindCounts.song === 0 && total > 0) {
+                console.warn(`⚠️ Žádná položka nemá 'song' v kinds – pravděpodobně chyba importéru (kolize sloupce "Píseň").`);
+            }
+
             updateStartCount();
         })
         .catch(err => {
@@ -421,8 +457,10 @@
             const s = songsDB[id];
             // Typ: prázdný set = nic neprojde
             if (!s.type || !typeFilter.has(s.type)) return false;
-            // Druh: kinds je pole; prázdný set = nic neprojde
-            if (!Array.isArray(s.kinds) || !s.kinds.some(k => kindFilter.has(k))) return false;
+            // Druh: kinds pole; prázdný set = nic neprojde
+            const kinds = getKinds(s);
+            if (kinds.length === 0) return false;
+            if (!kinds.some(k => kindFilter.has(k))) return false;
             // Kategorie: třístavové (any / include / exclude)
             const cat = Array.isArray(s.category) ? s.category : [];
             if (catFilter.kids === 'include' && !cat.includes('kids')) return false;
@@ -476,13 +514,13 @@
         const el = document.getElementById('start-count');
         if (!songsLoaded) { el.textContent = 'Načítám…'; el.classList.remove('warn'); return; }
 
-        // Statické počty na chipech (bez ohledu na aktuální filtr)
+        // Statické počty na chipech
         const count = (pred) => allSongIds.filter(id => pred(songsDB[id])).length;
         document.getElementById('count-film').textContent   = count(s => s.type === 'film');
         document.getElementById('count-series').textContent = count(s => s.type === 'series');
-        document.getElementById('count-theme').textContent  = count(s => Array.isArray(s.kinds) && s.kinds.includes('theme'));
-        document.getElementById('count-song').textContent   = count(s => Array.isArray(s.kinds) && s.kinds.includes('song'));
-        document.getElementById('count-quote').textContent  = count(s => Array.isArray(s.kinds) && s.kinds.includes('quote'));
+        document.getElementById('count-theme').textContent  = count(s => getKinds(s).includes('theme'));
+        document.getElementById('count-song').textContent   = count(s => getKinds(s).includes('song'));
+        document.getElementById('count-quote').textContent  = count(s => getKinds(s).includes('quote'));
 
         // Dynamický celkový počet podle aktuálního filtru
         const filtered = getFilteredIds().length;
