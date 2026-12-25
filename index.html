@@ -28,8 +28,7 @@
             width: 100%; overflow-y: auto; padding: 8px 0; }
 
         h1 { font-size: clamp(1.7rem, 7.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px;
-            line-height: 1.1;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            line-height: 1.1; background: linear-gradient(135deg, #60a5fa, #a78bfa);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .game-tagline { font-size: 0.9rem; color: #93c5fd; font-weight: 600; margin-bottom: 20px;
             letter-spacing: 2.5px; text-transform: uppercase; }
@@ -62,11 +61,22 @@
             letter-spacing: 1.2px; margin-bottom: 8px; font-weight: 600; }
         .filter-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
         .filter-chips .chip { background-color: rgba(255,255,255,0.05);
-            border: 1.5px solid rgba(148,163,184,0.3); color: var(--muted); padding: 10px 14px;
-            border-radius: 99px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
-            transition: all 0.15s; min-height: auto; width: auto; display: inline-flex; align-items: center; gap: 4px; }
+            border: 1.5px solid rgba(148,163,184,0.3); color: var(--muted); padding: 10px 12px;
+            border-radius: 99px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            transition: all 0.15s; min-height: auto; width: auto;
+            display: inline-flex; align-items: center; gap: 4px; }
         .filter-chips .chip:hover { background-color: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.5); }
         .filter-chips .chip.active { background-color: rgba(59,130,246,0.25); border-color: var(--primary); color: #bfdbfe; }
+        .chip-count { background: rgba(0,0,0,0.3); padding: 1px 6px; border-radius: 99px;
+            font-size: 0.72rem; font-weight: 600; opacity: 0.9; }
+        .chip-state { margin-left: 3px; font-size: 0.95rem; }
+
+        .chip.cat.cat-any { background-color: rgba(255,255,255,0.05);
+            border-color: rgba(148,163,184,0.3); color: var(--muted); }
+        .chip.cat.cat-include { background-color: rgba(16,185,129,0.25);
+            border-color: var(--success); color: #6ee7b7; }
+        .chip.cat.cat-exclude { background-color: rgba(239,68,68,0.25);
+            border-color: var(--danger); color: #fca5a5; }
 
         .team-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; min-height: 36px; }
         .team-item { display: inline-flex; align-items: center; gap: 6px; background: rgba(59,130,246,0.2);
@@ -82,7 +92,7 @@
             border-radius: 10px; font-size: 0.92rem; font-family: inherit; outline: none; min-height: auto; }
         .team-add-row input:focus { border-color: var(--primary); background: rgba(59,130,246,0.1); }
         .team-add-row .chip { padding: 10px 14px; font-size: 0.88rem; }
-        .start-count { font-size: 0.8rem; color: var(--muted); margin-top: 10px; font-weight: 500; min-height: 1.2em; }
+        .start-count { font-size: 0.82rem; color: var(--muted); margin-top: 10px; font-weight: 500; min-height: 1.2em; }
         .start-count.warn { color: #f87171; }
 
         .mode-badge { display: inline-block; align-self: center; background: rgba(59,130,246,0.25);
@@ -177,23 +187,52 @@
             <div class="game-tagline">Melodie z obrazovky</div>
 
             <div class="filter-section">
-                <div class="filter-row">
-                    <div class="filter-label">Věková kategorie</div>
-                    <div class="filter-chips">
-                        <button class="chip audience" data-aud="kids" onclick="setAudience('kids')">🧒 Pro děti</button>
-                        <button class="chip audience" data-aud="nostalgic" onclick="setAudience('nostalgic')">📽️ Pro pamětníky</button>
-                        <button class="chip audience" data-aud="adult" onclick="setAudience('adult')">🎬 Pro dospělé</button>
-                        <button class="chip audience active" data-aud="all" onclick="setAudience('all')">👨‍👩‍👧 Pro všechny</button>
-                    </div>
-                </div>
+                <!-- TYP -->
                 <div class="filter-row">
                     <div class="filter-label">Typ</div>
                     <div class="filter-chips">
-                        <button class="chip type" data-type="film" onclick="toggleType('film')">🎬 Film</button>
-                        <button class="chip type active" data-type="series" onclick="toggleType('series')">📺 Seriál</button>
-                        <button class="chip type" data-type="quote" onclick="toggleType('quote')">💬 Hlášky</button>
+                        <button class="chip type active" data-type="film" onclick="toggleType('film')">
+                            🎬 Film <span class="chip-count" id="count-film">0</span>
+                        </button>
+                        <button class="chip type active" data-type="series" onclick="toggleType('series')">
+                            📺 Seriál <span class="chip-count" id="count-series">0</span>
+                        </button>
                     </div>
                 </div>
+
+                <!-- DRUH -->
+                <div class="filter-row">
+                    <div class="filter-label">Druh</div>
+                    <div class="filter-chips">
+                        <button class="chip kind active" data-kind="theme" onclick="toggleKind('theme')">
+                            🎵 Znělka <span class="chip-count" id="count-theme">0</span>
+                        </button>
+                        <button class="chip kind active" data-kind="song" onclick="toggleKind('song')">
+                            🎤 Píseň <span class="chip-count" id="count-song">0</span>
+                        </button>
+                        <button class="chip kind active" data-kind="quote" onclick="toggleKind('quote')">
+                            💬 Hláška <span class="chip-count" id="count-quote">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KATEGORIE -->
+                <div class="filter-row">
+                    <div class="filter-label">Kategorie <span style="text-transform:none; letter-spacing:0; font-weight:400; opacity:.7;">(klik = ⚪ → ✅ → ❌)</span></div>
+                    <div class="filter-chips">
+                        <button class="chip cat cat-any" data-cat="kids" onclick="cycleCat('kids')">
+                            🧒 Pro děti <span class="chip-state" id="state-kids">⚪</span>
+                        </button>
+                        <button class="chip cat cat-any" data-cat="adult" onclick="cycleCat('adult')">
+                            🎬 Pro dospělé <span class="chip-state" id="state-adult">⚪</span>
+                        </button>
+                        <button class="chip cat cat-any" data-cat="old" onclick="cycleCat('old')">
+                            📽️ Pro fajnšmekry <span class="chip-state" id="state-old">⚪</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TÝMY -->
                 <div class="filter-row">
                     <div class="filter-label">Týmy</div>
                     <div id="team-list" class="team-list"></div>
@@ -203,6 +242,8 @@
                         <button class="chip" onclick="addTeam()">+ Přidat</button>
                     </div>
                 </div>
+
+                <!-- POČET KOL -->
                 <div class="filter-row">
                     <div class="filter-label">Počet kol</div>
                     <div class="filter-chips">
@@ -212,6 +253,7 @@
                         <button class="chip round-chip" data-rounds="20" onclick="setRounds(20)">20</button>
                     </div>
                 </div>
+
                 <div class="start-count" id="start-count">Načítám…</div>
             </div>
 
@@ -305,17 +347,21 @@
     let pendingVideo = null;
     let songsLoaded = false;
 
-    let audienceMode = 'all';            // 'kids' | 'nostalgic' | 'adult' | 'all'
-    let typeFilter = new Set(['series']); // 'film' | 'series' | 'quote'
+    // Filtry
+    let typeFilter = new Set(['film', 'series']);
+    let kindFilter = new Set(['theme', 'song', 'quote']);
+    let catFilter = { kids: 'any', adult: 'any', old: 'any' }; // 'any' | 'include' | 'exclude'
 
+    // Hra
     let teams = [];
     let nextTeamId = 1;
     let roundsTotal = 10;
+    let roundsActual = 10;
     let roundIndex = 0;
     let roundResolved = false;
     let lastResolution = null;
 
-    // ============ NAČTENÍ DAT (pole i objekt) ============
+    // ============ NAČTENÍ DAT ============
     const songsPromise = fetch('songs.json?v=' + Date.now())
         .then(res => {
             if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -369,24 +415,21 @@
         document.getElementById(id).classList.add('active');
     }
 
-    // ============ FILTR ============
+    // ============ FILTRY ============
     function getFilteredIds() {
         return allSongIds.filter(id => {
             const s = songsDB[id];
             if (!s.type || !typeFilter.has(s.type)) return false;
+            if (!s.kind || !kindFilter.has(s.kind)) return false;
             const cat = Array.isArray(s.category) ? s.category : [];
-            if (audienceMode === 'kids' && !cat.includes('kids')) return false;
-            if (audienceMode === 'nostalgic' && !cat.includes('old')) return false;
-            if (audienceMode === 'adult' && !cat.includes('adult')) return false;
+            if (catFilter.kids === 'include' && !cat.includes('kids')) return false;
+            if (catFilter.kids === 'exclude' && cat.includes('kids')) return false;
+            if (catFilter.adult === 'include' && !cat.includes('adult')) return false;
+            if (catFilter.adult === 'exclude' && cat.includes('adult')) return false;
+            if (catFilter.old === 'include' && !cat.includes('old')) return false;
+            if (catFilter.old === 'exclude' && cat.includes('old')) return false;
             return true;
         });
-    }
-
-    function setAudience(aud) {
-        audienceMode = aud;
-        document.querySelectorAll('.chip.audience').forEach(c =>
-            c.classList.toggle('active', c.dataset.aud === aud));
-        updateStartCount();
     }
 
     function toggleType(t) {
@@ -394,6 +437,29 @@
         else typeFilter.add(t);
         document.querySelectorAll('.chip.type').forEach(c =>
             c.classList.toggle('active', typeFilter.has(c.dataset.type)));
+        updateStartCount();
+    }
+
+    function toggleKind(k) {
+        if (kindFilter.has(k)) kindFilter.delete(k);
+        else kindFilter.add(k);
+        document.querySelectorAll('.chip.kind').forEach(c =>
+            c.classList.toggle('active', kindFilter.has(c.dataset.kind)));
+        updateStartCount();
+    }
+
+    function cycleCat(cat) {
+        const states = ['any', 'include', 'exclude'];
+        const next = states[(states.indexOf(catFilter[cat]) + 1) % 3];
+        catFilter[cat] = next;
+        document.querySelectorAll('.chip.cat').forEach(c => {
+            if (c.dataset.cat === cat) {
+                c.classList.remove('cat-any', 'cat-include', 'cat-exclude');
+                c.classList.add('cat-' + next);
+                c.querySelector('.chip-state').textContent =
+                    next === 'any' ? '⚪' : (next === 'include' ? '✅' : '❌');
+            }
+        });
         updateStartCount();
     }
 
@@ -406,15 +472,26 @@
     function updateStartCount() {
         const el = document.getElementById('start-count');
         if (!songsLoaded) { el.textContent = 'Načítám…'; el.classList.remove('warn'); return; }
-        const count = getFilteredIds().length;
-        if (count > 0) {
-            el.textContent = `🎵 K dispozici: ${count} ${count === 1 ? 'znělka' : (count < 5 ? 'znělky' : 'znělek')}`;
+
+        // Statické počty na chipech
+        const count = (pred) => allSongIds.filter(id => pred(songsDB[id])).length;
+        document.getElementById('count-film').textContent   = count(s => s.type === 'film');
+        document.getElementById('count-series').textContent = count(s => s.type === 'series');
+        document.getElementById('count-theme').textContent  = count(s => s.kind === 'theme');
+        document.getElementById('count-song').textContent   = count(s => s.kind === 'song');
+        document.getElementById('count-quote').textContent  = count(s => s.kind === 'quote');
+
+        // Dynamický celkový počet
+        const filtered = getFilteredIds().length;
+        const total = allSongIds.length;
+        if (filtered > 0) {
+            el.textContent = `🎵 K dispozici: ${filtered} z ${total}`;
             el.classList.remove('warn');
         } else {
-            el.textContent = '⚠️ Žádné znělky neodpovídají filtru';
+            el.textContent = `⚠️ Žádné položky neodpovídají filtru (0 z ${total})`;
             el.classList.add('warn');
         }
-        document.querySelectorAll('.mode-btn').forEach(b => b.disabled = count === 0);
+        document.querySelectorAll('.mode-btn').forEach(b => b.disabled = filtered === 0);
     }
 
     // ============ TÝMY ============
@@ -464,9 +541,16 @@
         stopPlayback();
         showScreen('screen-player');
         songsPromise.then(() => {
-            if (allSongIds.length === 0) {
-                document.getElementById('player-status').textContent = 'Nepodařilo se načíst songs.json.';
+            const filtered = getFilteredIds();
+            if (filtered.length === 0) {
+                document.getElementById('player-status').textContent = 'Žádné položky neodpovídají filtru.';
                 return;
+            }
+            // Auto-snížení kol, když je filtrovaných méně než zvolených kol
+            roundsActual = Math.min(roundsTotal, filtered.length);
+            if (roundsActual < roundsTotal) {
+                document.getElementById('player-status').textContent =
+                    `Počet kol snížen na ${roundsActual} (dostupných: ${filtered.length}).`;
             }
             startRound();
         });
@@ -474,7 +558,7 @@
 
     function startRound() {
         roundIndex++;
-        if (roundIndex > roundsTotal) { endGame(); return; }
+        if (roundIndex > roundsActual) { endGame(); return; }
         roundResolved = (teams.length === 0);
         lastResolution = null;
         document.getElementById('btn-undo').style.display = 'none';
@@ -488,18 +572,19 @@
     function pickSong() {
         const filtered = getFilteredIds();
         if (filtered.length === 0) {
-            document.getElementById('player-status').textContent = 'Žádné znělky neodpovídají filtru.';
+            document.getElementById('player-status').textContent = 'Žádné položky neodpovídají filtru.';
             return;
         }
-        if (playedIds.length >= filtered.length) playedIds = [];
         const remaining = filtered.filter(id => !playedIds.includes(id));
-        const id = remaining[Math.floor(Math.random() * remaining.length)];
+        if (remaining.length === 0) { playedIds = []; }
+        const pool = remaining.length > 0 ? remaining : filtered;
+        const id = pool[Math.floor(Math.random() * pool.length)];
         playedIds.push(id);
         loadSong(id);
     }
 
     function updateProgress() {
-        document.getElementById('progress-counter').textContent = `Kolo ${roundIndex} / ${roundsTotal}`;
+        document.getElementById('progress-counter').textContent = `Kolo ${roundIndex} / ${roundsActual}`;
     }
 
     function getModeIcon(mode) {
@@ -688,7 +773,8 @@
 
         elYear.textContent = currentSongData.year || '-';
         elTitle.textContent = currentSongData.title || '-';
-        elSong.textContent = currentSongData.song ? `„${currentSongData.song}“` : '';
+        elSong.textContent = currentSongData.song && currentSongData.song !== '-'
+            ? `„${currentSongData.song}“` : '';
         elArtist.textContent = (currentSongData.artist && currentSongData.artist.trim()) ? currentSongData.artist : '-';
 
         [elYear, elTitle, elSong, elArtist].forEach(el => el.classList.remove('highlight'));

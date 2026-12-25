@@ -5,44 +5,37 @@
     "artist": "Vítová Hana, Hermanová Ljuba",
     "year": 1932,
     "category": [
-      "adult",
-      "old"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/4tG-MP4UQgI?si=tfEoPi4DXBl2kxvx",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 4
   },
   {
     "title": "Hrdinný kapitán Korkoran",
     "song": "-",
     "artist": "-",
     "year": 1934,
-    "category": [
-      "adult",
-      "old"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/4qGUWPFADik?si=_hGAzrEceOfJ8905",
-    "start": 10,
-    "end": 186
+    "youtube": "Ano",
+    "start": 0,
+    "end": 48905
   },
   {
     "title": "Klapzubova XI.",
     "song": "-",
     "artist": "-",
     "year": 1938,
-    "category": [
-      "adult",
-      "old"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/TgMRxy_8d3A?si=R5qb4GelYO2TWNfb",
-    "start": 9,
-    "end": 190
+    "youtube": "Ano",
+    "start": 0,
+    "end": 83542
   },
   {
     "title": "Sněhurka",
@@ -51,14 +44,13 @@
     "year": 1938,
     "category": [
       "kids",
-      "adult",
-      "old"
+      "adult"
     ],
-    "kind": "song",
-    "type": "series",
-    "youtube": "https://youtu.be/hX5F7YjiYtM?si=mIgCOrvpr2r8SkWX",
+    "kind": "theme",
+    "type": "film",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5728
   },
   {
     "title": "Kristián",
@@ -66,14 +58,13 @@
     "artist": "Nový Oldřich",
     "year": 1939,
     "category": [
-      "adult",
-      "old"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/BwXFFhZwf6I?si=NguMJqGlRayYKmIz",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 6
   },
   {
     "title": "Hotel Modrá hvězda",
@@ -81,14 +72,13 @@
     "artist": "Zemánková Inka",
     "year": 1941,
     "category": [
-      "adult",
-      "old"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/dVMNOQjHq7E?si=lkIFahTxacIH6h0g",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 760
   },
   {
     "title": "O Pejskovi a Kočičce",
@@ -96,15 +86,13 @@
     "artist": "-",
     "year": 1950,
     "category": [
-      "kids",
-      "adult",
-      "old"
+      "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Yc0ACw1m_9U?si=4L16ZTENyYCd_yLo",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 19416
   },
   {
     "title": "Císařův pekař – Pekařův císař",
@@ -115,11 +103,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/W-GfjYleff4?si=DnuEn1s7rSzOuJyX",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -417
   },
   {
     "title": "Pyšná princezna",
@@ -130,11 +118,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/ixK4TFiGVNg?si=zDPJmhuvS3AQdvOl",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 43
   },
   {
     "title": "Byl jednou jeden král",
@@ -145,11 +133,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/oukXnxv5Vw4?si=CpV8o2pgjZWw1fcR",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 54821
   },
   {
     "title": "Obušku, z pytle ven!",
@@ -160,11 +148,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/F3seX53-pNc?si=FoVghrm-7PXIUPxQ",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 353
   },
   {
     "title": "Jak krtek ke kalhotkám přišel",
@@ -172,14 +160,13 @@
     "artist": "-",
     "year": 1957,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/0YYJ_QUYxyI?si=noDuD_uregtJNS6I",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 6
   },
   {
     "title": "Princezna se zlatou hvězdou",
@@ -190,11 +177,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/LWAsPykPAtc?si=cTIKqQX5SmJPrPdC",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5
   },
   {
     "title": "Bolek a Lolek",
@@ -202,14 +189,13 @@
     "artist": "-",
     "year": 1963,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/z61fRt7a-E4?si=il-XPafPNoruMWu5",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 617
   },
   {
     "title": "Kdyby tisíc klarinetů",
@@ -217,13 +203,13 @@
     "artist": "Filipovská Pavlína",
     "year": 1964,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/_QnoN4pqNLk?si=qaS7r6gr3Tx73wXv",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 476373
   },
   {
     "title": "Kdyby tisíc klarinetů",
@@ -231,13 +217,13 @@
     "artist": "Matuška Waldemar",
     "year": 1964,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/5NfJijz5crQ?si=Zi3RCwrdxKCw_Is_",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 553
   },
   {
     "title": "Starci na chmelu",
@@ -245,13 +231,13 @@
     "artist": "Sbor Lubomíra Pánka",
     "year": 1964,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/beHHozHfq2g?si=InPEi17UxVxJ7AEW",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 2177
   },
   {
     "title": "Limonádový Joe aneb Koňská opera",
@@ -259,13 +245,13 @@
     "artist": "Simonová Yveetta",
     "year": 1964,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/e9zG06npGkk?si=lSxRXN7w-KLxnQf7",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 9067
   },
   {
     "title": "Kdyby tisíc klarinetů",
@@ -273,13 +259,13 @@
     "artist": "Suchý Jiří, Šlitr Jiří",
     "year": 1964,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/gB8kIA6c-o4?si=U-dNm_OQAEyVS7LG",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 86
   },
   {
     "title": "Kdyby tisíc klarinetů",
@@ -287,13 +273,13 @@
     "artist": "Gott Karel, Pilarová Eva",
     "year": 1964,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/h7DDRNebMDM?si=_M1R74OohQZIaMKi",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 7174
   },
   {
     "title": "Starci na chmelu",
@@ -301,13 +287,13 @@
     "artist": "Janů Petra, Sbor Lubomíra Pánka",
     "year": 1964,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/is2Bk4l2d2A?si=OX8Ms9fXwm150Vio",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 242289150
   },
   {
     "title": "Starci na chmelu",
@@ -318,26 +304,26 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/T4YQ13XEZts?si=iQaOcJwdGh3DwfLW",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 4133
   },
   {
     "title": "Starci na chmelu",
     "song": "Den je krásný",
-    "artist": "Gott Karel, Janů Petra",
+    "artist": "Gott Karel (jako Filip), Petrů Jana (jako Hanka)",
     "year": 1964,
     "category": [
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/U5Wj-jTe3U8?si=aPADHaR7x5b62ckM",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5
   },
   {
     "title": "Pojďte pane, budeme si hrát",
@@ -345,42 +331,37 @@
     "artist": "-",
     "year": 1965,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/7wkipq23r8I?si=qbuc0qQ1VyuQCxfN",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 723801
   },
   {
     "title": "Robot Emil",
     "song": "8. díl",
     "artist": "-, Höger Karel",
     "year": 1965,
-    "category": [
-      "adult"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/CVKfaDaYu58?si=OOQAFoVPX2Y6v6Kx",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 58266
   },
   {
     "title": "Kluk a kometa",
     "song": "1. díl",
     "artist": "-, Bohdalová Jiřina, Haničincová",
     "year": 1965,
-    "category": [
-      "adult"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/HFAQxpC0gyo?si=BMqowSdRzs28xGI0",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 280
   },
   {
     "title": "Večerníček",
@@ -388,28 +369,25 @@
     "artist": "Citavý Michal",
     "year": 1965,
     "category": [
-      "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/S1luesQ_TmU?si=YGIhU-eh7iOvp9m4",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 1
   },
   {
     "title": "Pohádky ovčí babičky",
     "song": "1. díl",
     "artist": "-, Bohdalová Jiřina",
     "year": 1966,
-    "category": [
-      "adult"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/SmeIi4jvHfo?si=VOv54FgHeelmTg20",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 45420
   },
   {
     "title": "Mrazík",
@@ -417,14 +395,13 @@
     "artist": "-",
     "year": 1966,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/uOyGO6gaCds?si=OSo12vr-Wq2K36Fo",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 612
   },
   {
     "title": "Mrazík",
@@ -435,11 +412,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/eaJ8cdu6y0w?si=tXwd2rRoGHJrkexn",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 8602
   },
   {
     "title": "Mrazík",
@@ -450,11 +427,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/GsFt6b5iQ-8?si=nK5FTjMaat-cE6Eo",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 65
   },
   {
     "title": "Mrazík",
@@ -465,11 +442,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/RxVy8tJFYfw?si=KVpCJY3Qf94moZHh",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 8394
   },
   {
     "title": "Broučci",
@@ -477,14 +454,13 @@
     "artist": "František Smolík",
     "year": 1967,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/_eaBXl_iI8A?si=IK8XBY4qZqfVMib3",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 8843
   },
   {
     "title": "O loupežníku Rumcajsovi",
@@ -492,14 +468,13 @@
     "artist": "-",
     "year": 1967,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/khg4n8AyR08?si=Ayjnv1dktAaBtBoV",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 48081
   },
   {
     "title": "Pohádky z mechu a kapradí",
@@ -507,14 +482,13 @@
     "artist": "-",
     "year": 1968,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/62oqc59dOlE?si=2Rw4460b5nGOM0fo",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 62592446050
   },
   {
     "title": "Šíleně smutná princezna",
@@ -525,25 +499,23 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/Bsv9SSqB6i4?si=NW26hREQFyxVs8QX",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 964268
   },
   {
     "title": "O vodníku Česílkovi",
     "song": "1. díl",
     "artist": "-",
     "year": 1968,
-    "category": [
-      "adult"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/KjinFrrNMbA?si=JtqepGTZtuJW2JF7",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 27
   },
   {
     "title": "Šíleně smutná princezna",
@@ -554,11 +526,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/qA4B1gnoiTo?si=BDXRWsvKIOLe-OuS",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 41
   },
   {
     "title": "Šíleně smutná princezna",
@@ -569,25 +541,23 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/qAQHCswIA1c?si=AnZnCrVr6XmpCG0N",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 160
   },
   {
     "title": "Z deníku kocoura Modroočka",
     "song": "Znělka",
     "artist": "Höger Karel",
     "year": 1968,
-    "category": [
-      "adult"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Jm1kxd3ZpBI?si=ZbXcuWihfQkWb7hx",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 137
   },
   {
     "title": "O klukovi z plakátu",
@@ -595,14 +565,13 @@
     "artist": "-",
     "year": 1969,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/E32jpphd6tY?si=7Ix_fop0YEAfY44G",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 3267044
   },
   {
     "title": "O kocourovi Mikešovi",
@@ -610,14 +579,13 @@
     "artist": "-",
     "year": 1969,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/o90kb9hEz1M?si=kgsH01Y8rvKc4_Cy",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 90910184
   },
   {
     "title": "Pohádky o mašinkách",
@@ -625,14 +593,13 @@
     "artist": "-",
     "year": 1971,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/djPKx8RtkWw?si=N59DvZeK94ACI17V",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 8599417
   },
   {
     "title": "Štaflík a Špagetka",
@@ -640,14 +607,13 @@
     "artist": "-",
     "year": 1971,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/YSlP_8giHRI?si=FS5dH_PzG7du6S7T",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 85767
   },
   {
     "title": "Dívka na koštěti",
@@ -658,11 +624,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/kIxRR1vMR5Q?si=2O5xCki-yqzDt6RI",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 1525
   },
   {
     "title": "Pan Tau",
@@ -670,14 +636,13 @@
     "artist": "-",
     "year": 1971,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/UbGtcIOPsFw?si=mseJHxm3ZftCcl5B",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 35
   },
   {
     "title": "Na návštěvě u Spejbla a Hurvínka",
@@ -685,14 +650,13 @@
     "artist": "-",
     "year": 1972,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Kf12NSxza3Q?si=YL9AVjlIzJhYX9ci",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 12399
   },
   {
     "title": "O makové panence a motýlu Emanuelovi",
@@ -700,14 +664,13 @@
     "artist": "-",
     "year": 1972,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/nf9IT7HTlb0?si=lf6hfmyBMJEW8Er7",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 970687
   },
   {
     "title": "Noc na Karlštejně",
@@ -715,13 +678,13 @@
     "artist": "Vondráčková Helena",
     "year": 1973,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/EJlY1M65Xao?si=YgpxjTuMvEegHrjz",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 165
   },
   {
     "title": "Tři oříšky pro Popelku",
@@ -732,11 +695,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/EPDEAhFaezQ?si=OqYJPUHVQpde3K6b",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 36
   },
   {
     "title": "Noc na Karlštejně",
@@ -744,13 +707,13 @@
     "artist": "Kolářová Daniela, Sbor Lubomíra Pánka",
     "year": 1973,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/KrbqWvThRyg?si=Sn1-nLuxzg6N4geD",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 1
   },
   {
     "title": "Zlatovláska",
@@ -761,11 +724,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/n8ELYdmmmo0?si=60pmXj1ub7RnXtpo",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 806017
   },
   {
     "title": "Zlatovláska",
@@ -776,11 +739,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/R9UqAn4m3-A?si=HXGLs2P9oBOnCOZV",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 943
   },
   {
     "title": "Krkonošské pohádky",
@@ -788,14 +751,13 @@
     "artist": "-",
     "year": 1974,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/4nQdIM5vt7s?si=XyRR6M8lQPB3Qs7X",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 4576837
   },
   {
     "title": "Znovu u Spejbla a Hurvínka",
@@ -803,14 +765,13 @@
     "artist": "-",
     "year": 1974,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/ZLXQUz57tjY?si=KqhBHQDi62FkdRtf",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5762
   },
   {
     "title": "Páni kluci",
@@ -821,11 +782,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/9_46bO16Viw?si=Y5xL2ubi1RkgPj4l",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 946165214
   },
   {
     "title": "Jak utopit dr. Mráčka aneb Konec vodníků v Čechách",
@@ -833,13 +794,13 @@
     "artist": "Neckář Václav, Vondráčková Helena",
     "year": 1975,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/depxZDX41Ho?si=tdUrNzG5znxHpUsy",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 415
   },
   {
     "title": "O Sazinkovi",
@@ -847,14 +808,13 @@
     "artist": "-",
     "year": 1976,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/2Hmcz_swdPA?si=Y1Uh1_rl9ZI2uKmr",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 21192
   },
   {
     "title": "O utrženém sluchátku",
@@ -865,11 +825,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/yoaZD_SE4hQ?si=XKSBH2CxUmMkX2yp",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 422
   },
   {
     "title": "Die Biene Maja",
@@ -880,11 +840,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/b2JzQ5IQwWg?si=4qHJdBIK9rRAsr8h",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 25498
   },
   {
     "title": "Maxipes Fík",
@@ -892,14 +852,13 @@
     "artist": "-",
     "year": 1976,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/gWkUy5ER-k4?si=T4fWyGqHgRp4RRhh",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5
   },
   {
     "title": "Ať žijí duchové!",
@@ -910,11 +869,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/_9tphT18Qdo?si=vGqjJqb06iEP7rPy",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 918067
   },
   {
     "title": "O Dorotce",
@@ -922,14 +881,13 @@
     "artist": "-",
     "year": 1977,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/33PQoGH2RL8?si=vp33EGGe4DgCzJTl",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 3328334
   },
   {
     "title": "Honza málem králem",
@@ -940,11 +898,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/4YtVqK0BwiI?si=vEERBYyTzkdgusGd",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 40
   },
   {
     "title": "Ať žijí duchové!",
@@ -955,11 +913,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/b9mgWWB7Gl4?si=AGVWHZjvykeaxbLl",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 974
   },
   {
     "title": "Ať žijí duchové!",
@@ -970,11 +928,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/DYSLyoJZ990?si=bB9cFE8iC53p-7RP",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 9909853
   },
   {
     "title": "Ať žijí duchové!",
@@ -985,11 +943,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/EjouwXRVuyA?si=YE0tfApTrXuoi1pt",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 1
   },
   {
     "title": "Byla jednou koťata",
@@ -1000,11 +958,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/gcyiBhBOyCo?si=L0Vb-_sRoMpWnHzl",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 0
   },
   {
     "title": "Jak vytrhnout velrybě stoličku",
@@ -1012,14 +970,13 @@
     "artist": "-",
     "year": 1977,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/icMcZGOf-sE?si=z659-XOEAruoXS5c",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -659
   },
   {
     "title": "Což takhle dát si špenát",
@@ -1027,13 +984,13 @@
     "artist": "Schelinger Jiří",
     "year": 1977,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/EbInD-Fj31A?si=nmgC3pH9guExLJ8x",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -31398
   },
   {
     "title": "Jak se budí princezny",
@@ -1044,11 +1001,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/XhbCEdKLWxs?si=b9rxv4uubZ0Pz42z",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 94042
   },
   {
     "title": "Rákosníček a hvězdy",
@@ -1056,28 +1013,25 @@
     "artist": "-",
     "year": 1977,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/QiZc2MEmzPA?si=MZjJJggGAdQ7hnSn",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 27
   },
   {
     "title": "Nemocnice na kraji města",
     "song": "znělka",
     "artist": "-, FISYO",
     "year": 1978,
-    "category": [
-      "adult"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/SyurFrZEQIs?si=UyQoHlqHy_SZj71S",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 71
   },
   {
     "title": "O hajném Robátkovi a jelenu Větrníkovi",
@@ -1085,14 +1039,13 @@
     "artist": "-",
     "year": 1978,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/_NReflc0b-k?si=YLgUW9vqez0ID3c1",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 0
   },
   {
     "title": "Princ a Večernice",
@@ -1103,11 +1056,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/3Y_lHs0KShI?si=yypyicqgFYtQwatE",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 30
   },
   {
     "title": "Jak dostat tatínka do polepšovny",
@@ -1115,14 +1068,13 @@
     "artist": "-",
     "year": 1978,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/ERcUL6gSpIE?si=Dl-p7lq2cPKg5TTk",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 6
   },
   {
     "title": "Jak Ťuk a Bzuk putovali za sluníčkem",
@@ -1130,14 +1082,13 @@
     "artist": "-",
     "year": 1978,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/fMAybiqeX8g?si=huX07QcmFROy3eEq",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 8073
   },
   {
     "title": "Pod Jezevčí skálou",
@@ -1145,19 +1096,18 @@
     "artist": "-",
     "year": 1978,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/Nl5usQGfsFo?si=WnZaQIuWR8XH6vk7",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5867
   },
   {
     "title": "Spadla z oblakov",
     "song": "Znělka",
-    "artist": "-",
+    "artist": "?",
     "year": 1978,
     "category": [
       "kids",
@@ -1165,9 +1115,9 @@
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/tIY88B9E78w?si=uU50MyDc_lDcG0v5",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 889785005
   },
   {
     "title": "Pat a Mat (...A je to!)",
@@ -1175,14 +1125,13 @@
     "artist": "-",
     "year": 1979,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/bRv2U92F_qc?si=YWe3ZULCFPKZxANc",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 2923
   },
   {
     "title": "Arabela",
@@ -1190,14 +1139,13 @@
     "artist": "-",
     "year": 1979,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/jrVNnSgNd-U?si=Rl4D_2SevyjD2y3Q",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -4223
   },
   {
     "title": "Bob a Bobek",
@@ -1205,14 +1153,13 @@
     "artist": "-",
     "year": 1979,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/WCqIzrfrjv8?si=etI35haKuvXnH8PM",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 8358
   },
   {
     "title": "Princové jsou na draka",
@@ -1223,11 +1170,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/0oqU0NModSQ?si=6rB76L47cff57GNd",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 6764757
   },
   {
     "title": "O zvířátkách pana Krbce",
@@ -1235,14 +1182,13 @@
     "artist": "-",
     "year": 1980,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/cQ6Ug-wBk_U?si=-jJ7xTeVrbHerne1",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 6
   },
   {
     "title": "Kosí bratři",
@@ -1250,14 +1196,13 @@
     "artist": "Fišer Stanislav",
     "year": 1980,
     "category": [
-      "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/JbwHCzB8J9k?si=UaTs7WDzU3Sn1JZp",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 89731
   },
   {
     "title": "Přátelé zeleného údolí",
@@ -1265,13 +1210,13 @@
     "artist": "Müller Vlado, Čížek Martin",
     "year": 1980,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/p9ILuCGAikg?si=3LBjxuplb1PKo94B",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 93194
   },
   {
     "title": "Princové jsou na draka",
@@ -1282,11 +1227,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/pzokAiChApc?si=oFbdQBMJb3ZNDQXA",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 3
   },
   {
     "title": "Princové jsou na draka",
@@ -1297,11 +1242,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/qIttAb55NBs?si=ZzIe3-IjcjcqDlFp",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 553
   },
   {
     "title": "Princové jsou na draka",
@@ -1312,11 +1257,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/XdSr_MPtCqU?si=fG4E8ez4I7fjpRvc",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 4847
   },
   {
     "title": "Káťa a Škubánek",
@@ -1324,14 +1269,13 @@
     "artist": "-",
     "year": 1982,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/CPIKizvJq5E?si=UzCeJ8_xmUPPF7Cu",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 587
   },
   {
     "title": "Za humny je drak",
@@ -1342,11 +1286,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/UJCK-pisID0?si=jnUBYX3WIsOv8UCJ",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -38
   },
   {
     "title": "Káťa a Škubánek",
@@ -1357,11 +1301,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/yCKA9Vx_e2M?si=sAzo5u7Xh0dRQVkH",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 92570
   },
   {
     "title": "Létající Čestmír",
@@ -1372,11 +1316,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/HT7Kp-2Sq5s?si=WF7QK9PPeJQDLdyD",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 7
   },
   {
     "title": "O chytré kmotře Lišce",
@@ -1384,14 +1328,13 @@
     "artist": "-",
     "year": 1983,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/mX-pa8XJ3zI?si=CNQZqTIu5Ut1cdrB",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -8351
   },
   {
     "title": "S tebou mě baví svět",
@@ -1402,11 +1345,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/o7WupyzPcd8?si=xEP1t7G7DC70c_63&t=25",
-    "start": 25,
-    "end": 300
+    "youtube": "Ano",
+    "start": 0,
+    "end": 78177706325
   },
   {
     "title": "S tebou mě baví svět",
@@ -1417,11 +1360,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/s-Cxxi1VaHE?si=G3jZGrtZnH6EFjBu",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -136
   },
   {
     "title": "Tři veteráni",
@@ -1432,11 +1375,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/cQ6ZS284dQY?si=yvaI8_W04meOU_06",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 628480406
   },
   {
     "title": "Příběhy včelích medvídků",
@@ -1447,11 +1390,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/GfaIbZ4pjSM?si=kGSHfV0tePF7o6-q",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 4076
   },
   {
     "title": "Příběhy včelích medvídků",
@@ -1462,25 +1405,23 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/pshXaU9ayUY?si=hf5xymTiaRAn3O-p",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 953
   },
   {
     "title": "Slunce, seno a jahody",
     "song": "Znělka",
     "artist": "-",
     "year": 1984,
-    "category": [
-      "adult"
-    ],
+    "category": [],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/DlYvi79ssFw?si=fAAllbMG2ZL5yTS3",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 79253
   },
   {
     "title": "Sanitka",
@@ -1488,13 +1429,13 @@
     "artist": "Hložek Stanislav, Kotvald Petr, Zagorová Hana",
     "year": 1984,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/kCmu71KuTjg?si=Cqcx5l4OshYjW90n",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 715490
   },
   {
     "title": "O človíčkovi",
@@ -1502,14 +1443,13 @@
     "artist": "-",
     "year": 1985,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Wfe5E4fTaBo?si=KhS05hRw-SPTRNBe",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5405
   },
   {
     "title": "S čerty nejsou žerty",
@@ -1520,11 +1460,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/zOg2_wIQEJ8?si=hkM3cjduqq2fJayp",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 2832
   },
   {
     "title": "Včelka Mája",
@@ -1535,11 +1475,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/LdVoMNXKSsM?si=-poyXfatUgtqGwAM",
+    "youtube": "Ano",
     "start": 0,
-    "end": 72
+    "end": 300
   },
   {
     "title": "O princezně, která ráčkovala",
@@ -1550,11 +1490,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/1vS7hFe6CI4?si=fMFp-3hBBRnZoDfX",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 1764
   },
   {
     "title": "Co takhle svatba, princi?",
@@ -1565,11 +1505,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/aIOM9lAaHNo?si=mg8-8hblnw47y0Fn",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 98
   },
   {
     "title": "Jája a Pája",
@@ -1577,14 +1517,13 @@
     "artist": "František Filipovský",
     "year": 1986,
     "category": [
-      "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/B9Tle3vNaNE?si=ezLn4c-XWj2N87tO",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 934
   },
   {
     "title": "Co takhle svatba, princi?",
@@ -1595,11 +1534,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/dy8xJUvH6Eg?si=thfJtaq-f3Z3MIqN",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 86
   },
   {
     "title": "Včelka Mája",
@@ -1610,11 +1549,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/LvsywiA-y78?si=luRwNQm-iCuQkZhh",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -78
   },
   {
     "title": "Kubula a Kuba Kubikula",
@@ -1622,14 +1561,13 @@
     "artist": "-",
     "year": 1986,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/S4QftcNldVw?si=_LLGqNNWkSLrgXBA",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 4
   },
   {
     "title": "Co takhle svatba, princi?",
@@ -1640,11 +1578,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/TMD9olPODlQ?si=yKE3Z9eiXVSmLvWL",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 939
   },
   {
     "title": "Žofka a spol.",
@@ -1655,11 +1593,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/qn3VvCr4Nlc?si=E7ml_mxRglqfwbCL",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 347
   },
   {
     "title": "Šmoulové",
@@ -1670,11 +1608,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/YFCFUnPQaWk?si=qJ1JDth2do8y0Hwo",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 1280
   },
   {
     "title": "Tom a Jerry",
@@ -1685,11 +1623,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Kh10PX5dOAQ?si=-NFx2-A3hf6DeFSt",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 105
   },
   {
     "title": "Byl jednou jeden život",
@@ -1700,11 +1638,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/bo-MT8gDsXY?si=vKJtj6YMSt6IV4QQ",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -8664
   },
   {
     "title": "Rychlá Rota",
@@ -1717,9 +1655,9 @@
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/3KK-neLuPbk?si=g79C4otva1-hRZ36",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 3
   },
   {
     "title": "Kačeří příběhy",
@@ -1730,11 +1668,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/cw0NXWekBek?si=PTqrASC03hFUP9vQ",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 39
   },
   {
     "title": "Gumídci",
@@ -1745,11 +1683,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/djzye1FHGHw?si=rKsgjPebHu3Xgvo8",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 138
   },
   {
     "title": "Nesmrtelná teta",
@@ -1760,11 +1698,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/hTHqnvf5seY?si=peNIDWt0tckESoqO",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 50
   },
   {
     "title": "Arabela se vrací aneb Rumburak králem Říše pohádek",
@@ -1772,14 +1710,13 @@
     "artist": "-",
     "year": 1993,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Yl2H5BfFU1M?si=-IbOdbpG7SRC0ZYX",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 251
   },
   {
     "title": "Princezna ze mlejna",
@@ -1790,11 +1727,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/5lChqh-55T4?si=vqakstJt5n71yk7F",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5
   },
   {
     "title": "Lví král",
@@ -1805,11 +1742,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/EbZ4fku07nI?si=0KIT7-cN8MLSa5Jf",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 40707
   },
   {
     "title": "Lví král",
@@ -1820,11 +1757,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/P7LlwL2uHUY?si=oiOjoSD3tDDNNgWV",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 723
   },
   {
     "title": "Broučci – 1. řada",
@@ -1832,14 +1769,13 @@
     "artist": "-",
     "year": 1995,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/ob5G9EspL_4?si=Eub7gGwrUddLjWHE",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5947
   },
   {
     "title": "Tuláček",
@@ -1850,11 +1786,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://www.youtube.com/embed/EX-OqKQ-_pw?start=0&end=33",
+    "youtube": "Ano",
     "start": 0,
-    "end": 33
+    "end": 300
   },
   {
     "title": "Lotrando a Zubejda",
@@ -1865,11 +1801,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/3lIj95Q_Duc?si=3k-aUm1dF6vpwlKB",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 3953
   },
   {
     "title": "Lotrando a Zubejda",
@@ -1880,11 +1816,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/bX9HLHwiNGs?si=b7dzhCuTY-s01CUF",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 97
   },
   {
     "title": "Lotrando a Zubejda",
@@ -1895,11 +1831,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/G0LE9238mZs?si=X9YLPdqxwBXgcwaR",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 92389
   },
   {
     "title": "O skřítku Racochejlovi",
@@ -1907,14 +1843,13 @@
     "artist": "-",
     "year": 1997,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/MGDD4pjLDZo?si=NehE3sinY-B7I3wG",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 43
   },
   {
     "title": "Pruhovaní kamarádi",
@@ -1925,11 +1860,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/HqXrSkC0Am0?si=twwIJlslQKCuq1oU",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 1
   },
   {
     "title": "Mach a Šebestová na prázdninách",
@@ -1940,11 +1875,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/pNzrXsn5ApU?si=bDGCwLqYKuWKC5Ta",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 55
   },
   {
     "title": "Z pekla štěstí",
@@ -1955,11 +1890,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/ITHZCq-waJ4?si=bx_P6-tvSjtbNm6r",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -46
   },
   {
     "title": "Bubáci a hastrmani",
@@ -1967,14 +1902,13 @@
     "artist": "-",
     "year": 1999,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/jFPSvEkII58?si=vQCxR78IkZMzizYz",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5878
   },
   {
     "title": "Rebelové",
@@ -1982,13 +1916,13 @@
     "artist": "Norisová Zuzana",
     "year": 2001,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/8t6yPgSKeU4?si=wvctf1zL4ZipdfMg",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 86414
   },
   {
     "title": "Harry Potter a kámen mudrců",
@@ -1996,14 +1930,13 @@
     "artist": "-",
     "year": 2001,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/a7z8HGXVR80?si=6V5vFce-c72EG3KO",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 788065
   },
   {
     "title": "Méďové",
@@ -2014,11 +1947,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/P_wHCt0wKOA?si=GmCXffcUxQ6RK8ie",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 68
   },
   {
     "title": "Z pekla štěstí 2",
@@ -2029,11 +1962,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/VeJCAhy71gQ?si=AuiC2jN-hw3ZeuUX",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 712
   },
   {
     "title": "Mach, Šebestová a kouzelné sluchátko",
@@ -2044,11 +1977,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/Vxns9vm9ycs?t=63",
-    "start": 63,
-    "end": 300
+    "youtube": "Ano",
+    "start": 0,
+    "end": 9963
   },
   {
     "title": "Vydrýsek",
@@ -2059,11 +1992,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/fyuY6cVARi8?si=cj0xIzdANroQduCO",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 680
   },
   {
     "title": "O Kanafáskovi",
@@ -2071,14 +2004,13 @@
     "artist": "-",
     "year": 2004,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Tg9HVVZqUDQ?si=uPNg0nQltqDZisra",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 90
   },
   {
     "title": "Madagaskar",
@@ -2089,11 +2021,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/y7h_c3ID06A?si=WlSkDUXCN2PtM_Gy",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 73062
   },
   {
     "title": "Happy Feet",
@@ -2104,11 +2036,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/XD22185zSlA?si=GUs6ar1ORGGr7kjm",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 22185617
   },
   {
     "title": "Krysáci",
@@ -2116,14 +2048,13 @@
     "artist": "-, Bolek Polívka",
     "year": 2008,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/fYaqFOttp78?si=9wqqoRV6wsIuIoKy",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 7896
   },
   {
     "title": "Kouzla králů",
@@ -2134,11 +2065,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/Syb_E_30A_Q?si=6C9kJnQaGAXgrQVS",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 3069
   },
   {
     "title": "Peklo s princeznou",
@@ -2149,11 +2080,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/RGRjNwR1Vr8?si=C_TA_SZcoSReOpZL",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 18
   },
   {
     "title": "Strašidla na Kulíkově",
@@ -2161,14 +2092,13 @@
     "artist": "-",
     "year": 2010,
     "category": [
-      "kids",
       "adult"
     ],
     "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/6_rc5GNZDIo?si=fxAnLFyGwQbmH8t9",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 6589
   },
   {
     "title": "Na vlásku",
@@ -2179,11 +2109,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/sGvD5oDGSao?si=-NfRZ6DmqgcNNaXb",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 5
   },
   {
     "title": "Tajemství staré bambitky",
@@ -2194,11 +2124,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/TpdyqR34yaI?si=TOUVXWsvk7fCDqT7",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 3477
   },
   {
     "title": "Dvanáct měsíčků",
@@ -2209,11 +2139,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/XoNIUPuD7hU?si=uuj3m--phYqwpX0V",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 73
   },
   {
     "title": "Včelka Mája",
@@ -2224,11 +2154,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/YgoLMcqPqYM?si=oJc46XyscXBQdD16",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 4616
   },
   {
     "title": "Sofie první",
@@ -2239,11 +2169,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/4677m8xnt8s?si=_4oJoZWCUz5VO_0r",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 467788450
   },
   {
     "title": "Tlapková patrola",
@@ -2254,11 +2184,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Ci7K9rkD3e8?si=wOzz7QPQUpJxg9f2",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 7938792
   },
   {
     "title": "Ledové království",
@@ -2269,11 +2199,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/gdg_roqSDPU?si=Mp0rziDvgBH8uc9p",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 89
   },
   {
     "title": "Tři bratři",
@@ -2284,11 +2214,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/1J6akIUgoXA?si=4whsRkh1KYfqcQ72",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 164172
   },
   {
     "title": "Tři bratři",
@@ -2299,11 +2229,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/8ASjfe2_EMo?si=46fY41Bpa3VoAEtT",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 8246413
   },
   {
     "title": "Vinaři",
@@ -2311,13 +2241,13 @@
     "artist": "Malátný Michal, Chinaski",
     "year": 2014,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/FzLoHcuHq2U?si=JvvfYiyBcpaokUVy",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 2
   },
   {
     "title": "Vinaři",
@@ -2325,13 +2255,13 @@
     "artist": "Malátný Michal, Neřež",
     "year": 2014,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/-agHnN823ig?si=t9hmWkMgw89AKN73",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": -82398973
   },
   {
     "title": "Vinaři II",
@@ -2339,13 +2269,13 @@
     "artist": "Farna Ewa, Freywaldová Johana, Segrado František",
     "year": 2015,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/X_Gl0d-HEeM?si=RhykP-UFfjue3E8I",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 0
   },
   {
     "title": "Vinaři II",
@@ -2353,13 +2283,13 @@
     "artist": "Malátný Michal, Chinaski",
     "year": 2015,
     "category": [
-      "adult"
+      "kids"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/Weo0vDsT-jY?si=M1ttSkYB8rmHl5Ot",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 0
   },
   {
     "title": "Krtek a Panda",
@@ -2370,11 +2300,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "series",
-    "youtube": "https://youtu.be/TqFeoM5MJfo?si=Cghv66XmVwAUGl_J",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 566
   },
   {
     "title": "Čertí brko",
@@ -2385,11 +2315,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/abCA4bRwbjw?si=hbfHNZMxXO_emT9f",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 49
   },
   {
     "title": "Kouzelník Žito",
@@ -2400,11 +2330,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/laAt3VJeITU?si=YVngbUFbWjAr8Fbx",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 38
   },
   {
     "title": "Tajemství staré bambitky 2",
@@ -2415,11 +2345,11 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/3a6UXcLySZs?si=pndvP8mzNEyT066c",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 368066
   },
   {
     "title": "Tajemství staré bambitky 2",
@@ -2430,24 +2360,52 @@
       "kids",
       "adult"
     ],
-    "kind": "song",
+    "kind": "theme",
     "type": "film",
-    "youtube": "https://youtu.be/uzCVq7dep1o?si=sXgyeRFwSqyRHziY",
+    "youtube": "Ano",
     "start": 0,
-    "end": 300
+    "end": 71
   },
   {
     "title": "Pelíšky",
     "song": "Kde udělali …",
-    "artist": "Kraus Jindřich",
+    "artist": "Kodet Jiří (jako Kraus Jindřich)",
     "year": 1999,
     "category": [
-      "adult"
+      "old"
     ],
     "kind": "theme",
     "type": "film",
-    "youtube": "https://www.youtube.com/watch?v=aEkZanwgsT0&start=86&end=96",
-    "start": 86,
-    "end": 96
+    "youtube": "Ano",
+    "start": 0,
+    "end": 8696
+  },
+  {
+    "title": "Rozmarné léto",
+    "song": "Tento způsob léta …",
+    "artist": "Hrušinský Rudolf (jako Důra Antonín)",
+    "year": 1968,
+    "category": [
+      "old"
+    ],
+    "kind": "theme",
+    "type": "film",
+    "youtube": "Ano",
+    "start": 0,
+    "end": 8319
+  },
+  {
+    "title": "Rain man",
+    "song": "Iko Iko",
+    "artist": "The Belle Stars",
+    "year": 1988,
+    "category": [
+      "kids"
+    ],
+    "kind": "theme",
+    "type": "film",
+    "youtube": "Ano",
+    "start": 0,
+    "end": 5220
   }
 ]
